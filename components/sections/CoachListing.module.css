@@ -1,0 +1,460 @@
+
+/* =====================================================
+   COACHNIVO — COACH LISTING
+   Figma Desktop: 1440px
+   Container: 1312px
+   Cards: 322px × 400px
+===================================================== */
+
+/* Main listing section */
+.coachListing {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 32px 0 96px;
+  margin: 0;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.listingContainer {
+  width: min(1312px, calc(100% - 128px));
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   CATEGORY SECTION
+===================================================== */
+
+.coachCategory {
+  display: block;
+  width: 100%;
+  margin: 0 0 20px;
+}
+
+.coachCategory:last-child {
+  margin-bottom: 0;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.categoryTitle {
+  margin: 0;
+  color: #0a1c2d;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.32px;
+}
+
+/* =====================================================
+   CATEGORY NAVIGATION
+===================================================== */
+
+.categoryNavigation {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.navigationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #ec5728;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.navigationButton:hover {
+  background: #d9471c;
+}
+
+.navigationButton:active {
+  transform: scale(0.94);
+}
+
+.navigationButton:focus-visible {
+  outline: 2px solid #0a1c2d;
+  outline-offset: 3px;
+}
+
+.navigationButton svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   COACH CARDS
+===================================================== */
+
+.coachCards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 24px) / 4);
+  grid-template-rows: 400px;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.coachCards::-webkit-scrollbar {
+  display: none;
+}
+
+/* =====================================================
+   INDIVIDUAL COACH CARD
+===================================================== */
+
+.coachCard {
+  /* Critical: Next.js Image with fill needs a positioned parent */
+  position: relative !important;
+
+  display: block;
+  isolation: isolate;
+
+  width: 100%;
+  height: 400px;
+  min-width: 0;
+  min-height: 400px;
+
+  overflow: hidden;
+  border: none;
+  border-radius: 10px;
+
+  background: #0a1c2d;
+
+  scroll-snap-align: start;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   COACH IMAGE
+===================================================== */
+
+.coachImage {
+  /* Next.js Image fill positioning */
+  position: absolute !important;
+  inset: 0 !important;
+
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none !important;
+
+  object-fit: cover;
+  object-position: center;
+
+  z-index: 0;
+}
+
+/* =====================================================
+   DARK IMAGE OVERLAY
+===================================================== */
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(10, 28, 45, 0) 35%,
+    rgba(10, 28, 45, 0.15) 55%,
+    rgba(10, 28, 45, 0.88) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   COACH DETAILS
+===================================================== */
+
+.coachDetails {
+  position: absolute;
+  z-index: 2;
+
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+
+  min-width: 0;
+  color: #ffffff;
+}
+
+/* Coach name */
+
+.coachName {
+  width: 100%;
+  margin: 0;
+
+  color: #ffffff;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Location */
+
+.coachLocation {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  width: 100%;
+  min-width: 0;
+
+  color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.coachLocation svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  flex: 0 0 14px;
+  color: #ffffff;
+}
+
+.coachLocation span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sport chip */
+
+.coachSport {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  min-height: 24px;
+  padding: 3px 9px;
+
+  border-radius: 100px;
+  background: #ec5728;
+
+  color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+
+  white-space: nowrap;
+}
+
+/* Rating */
+
+.coachRating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  min-height: 18px;
+
+  color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.coachRating svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+  min-width: 13px;
+  flex: 0 0 13px;
+  color: #ffb52e;
+}
+
+.ratingValue {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.reviewCount {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400;
+}
+
+/* Session fee */
+
+.coachFee {
+  margin: 0;
+
+  color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.coachFee strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1024px) {
+  .listingContainer {
+    width: calc(100% - 64px);
+  }
+
+  .coachCards {
+    grid-auto-columns: calc((100% - 16px) / 3);
+    grid-template-rows: 360px;
+  }
+
+  .coachCard {
+    height: 360px;
+    min-height: 360px;
+  }
+
+  .categoryTitle {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+  .coachListing {
+    padding: 32px 0 56px;
+  }
+
+  .listingContainer {
+    width: calc(100% - 32px);
+  }
+
+  .coachCategory {
+    margin-bottom: 24px;
+  }
+
+  .categoryHeader {
+    min-height: 34px;
+    margin-bottom: 10px;
+  }
+
+  .categoryTitle {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .navigationButton {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .navigationButton svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .coachCards {
+    grid-auto-columns: 82%;
+    grid-template-rows: 380px;
+    gap: 10px;
+  }
+
+  .coachCard {
+    height: 380px;
+    min-height: 380px;
+  }
+
+  .coachName {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+  .listingContainer {
+    width: calc(100% - 24px);
+  }
+
+  .coachCards {
+    grid-auto-columns: 90%;
+    grid-template-rows: 350px;
+  }
+
+  .coachCard {
+    height: 350px;
+    min-height: 350px;
+  }
+
+  .categoryTitle {
+    font-size: 21px;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .coachCards {
+    scroll-behavior: auto;
+  }
+
+  .navigationButton {
+    transition: none;
+  }
+}

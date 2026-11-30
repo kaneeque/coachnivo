@@ -1,26 +1,1500 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* CoachNivo typography */
+--font-heading: var(--font-outfit);
+--font-body: var(--font-inter);
+  /* Primary brand colors */
+  --color-primary-200: #0A1C2D;
+  --color-primary-80: #3B4957;
+
+  /* Secondary brand colors */
+  --color-secondary-200: #EC5728;
+  --color-secondary-20: #FDE6D7;
+
+  /* Neutral colors */
+  --color-white-100: #FFFFFF;
+  --color-white-80: rgb(255 255 255 / 80%);
+  --color-white-60: rgb(255 255 255 / 60%);
+  --color-black-20: #CECECE;
+
+  /* Semantic colors */
+  --color-page-background: var(--color-white-100);
+  --color-hero-background: var(--color-secondary-200);
+  --color-heading: var(--color-primary-200);
+  --color-body-text: var(--color-primary-80);
+  --color-divider: var(--color-black-20);
+  --color-button-default: var(--color-secondary-200);
+
+  /* Layout */
+  --container-width: 1312px;
+  --hero-padding: 64px;
+  --hero-radius: 32px;
+
+  /* Coach cards */
+  --coach-card-width: 322px;
+  --coach-card-height: 400px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* =========================================
+   Global Reset
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  min-height: 100vh;
+  background: var(--color-page-background);
+  color: var(--color-body-text);
+}
+
+/* =========================================
+   Typography Defaults
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
+  font-family: var(--font-heading), sans-serif;
+}
+
+p {
+  color: var(--color-body-text);
+}
+
+/* =========================================
+   Common Layout
+========================================= */
+
+.container {
+  width: min(100% - 48px, var(--container-width));
+  margin-inline: auto;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+   Primary Button
+========================================= */
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  background: var(--color-button-default);
+  color: var(--color-white-100);
+  font-weight: 600;
+  transition: opacity 200ms ease;
+}
+
+.button-primary:hover {
+  opacity: 0.9;
+}
+
+/* =========================================
+   Responsive Container
+========================================= */
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 32px, var(--container-width));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+
+/* =========================================
+   CoachNivo Navbar
+========================================= */
+
+.site-header {
+  width: 100%;
+  background: var(--color-secondary-200);
+  position: relative;
+  z-index: 100;
+}
+
+.navbar {
+  min-height: 98px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Brand logo */
+
+.navbar-logo {
+  width: 232px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Desktop navigation */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbar-links a {
+  color: var(--color-white-100);
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.navbar-links a:hover {
+  opacity: 0.75;
+}
+
+/* Authentication buttons */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-login,
+.nav-signup {
+  min-width: 95px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px 24px;
+  border: 1.5px solid var(--color-white-100);
+  border-radius: 12px;
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+.nav-login {
+  color: var(--color-white-100);
+  background: transparent;
+}
+
+.nav-signup {
+  color: var(--color-secondary-200);
+  background: var(--color-white-100);
+}
+
+.nav-login:hover {
+  background: var(--color-white-60);
+}
+
+.nav-signup:hover {
+  opacity: 0.85;
+}
+
+/* Mobile menu toggle */
+
+.mobile-menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid var(--color-white-100);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin: 4px 0;
+  background: var(--color-white-100);
+  border-radius: 2px;
+}
+
+/* Mobile navigation */
+
+.mobile-navigation {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .navbar {
+    gap: 16px;
+  }
+
+  .navbar-logo {
+    width: 180px;
+  }
+
+  .navbar-links {
+    gap: 16px;
+  }
+
+  .navbar-links a {
+    font-size: 11px;
+  }
+
+  .nav-login,
+  .nav-signup {
+    min-width: 80px;
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    min-height: 64px;
+  }
+
+  .navbar-logo {
+    width: 160px;
+    height: 40px;
+  }
+
+  .navbar-links,
+  .navbar-actions {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .mobile-navigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    padding: 12px 24px 20px;
+    background: var(--color-secondary-200);
+    border-top: 1px solid var(--color-white-60);
+    box-shadow: 0 8px 16px rgb(0 0 0 / 10%);
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      visibility 200ms ease;
+  }
+
+  .mobile-navigation.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mobile-navigation a {
+    padding: 13px 0;
+    color: var(--color-white-100);
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-white-60);
+  }
+}
+
+
+/* Temporary hero preview - replace when HeroSection is built */
+
+.hero-placeholder {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  background: var(--color-secondary-200);
+  padding: 40px 0 64px;
+  text-align: center;
+}
+
+.hero-placeholder p {
+  color: var(--color-white-100);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* =========================================
+   CoachNivo Hero Section
+========================================= */
+
+.hero-section {
+  width: 100%;
+  min-height: 458px;
+  padding: 32px 0 64px;
+  background: var(--color-secondary-200);
+  border-radius: 0 0 32px 32px;
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Hero heading */
+
+.hero-heading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.hero-eyebrow {
+  color: var(--color-white-100);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.hero-heading h1 {
+  width: 100%;
+  max-width: 822px;
+  color: var(--color-white-100);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 80px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.hero-description {
+  width: 100%;
+  max-width: 446px;
+  color: var(--color-white-100);
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* Coach search bar */
+
+.coach-search {
+  width: 100%;
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  background: var(--color-white-100);
+  border-radius: 16px;
+}
+
+.search-field {
+  min-width: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+}
+
+.search-field select,
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-body-text);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+}
+
+.search-field select {
+  cursor: pointer;
+}
+
+.search-field input::placeholder {
+  color: var(--color-body-text);
+  opacity: 1;
+}
+
+.search-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--color-black-20);
+}
+
+.location-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-secondary-200);
+}
+
+.coach-search-button {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-secondary-200);
+  color: var(--color-white-100);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mobile-search-icon {
+  display: none;
+}
+
+/* Sports filter pills */
+
+.sports-filters {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sport-filter {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border: 1px solid var(--color-white-60);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-white-100);
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sport-filter:hover {
+  background: var(--color-white-60);
+}
+
+/* Accessible visually-hidden labels */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1024px) {
+  .hero-heading h1 {
+    font-size: 56px;
+    line-height: 64px;
+  }
+
+  .coach-search {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: auto;
+    padding: 40px 0 48px;
+  }
+
+  .hero-container {
+    gap: 20px;
+  }
+
+  .hero-heading h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .coach-search {
+    grid-template-columns: minmax(0, 1fr) 48px;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .search-divider {
+    display: none;
+  }
+
+  .search-field {
+    grid-column: 1;
+    padding: 8px;
+  }
+
+  .location-field {
+    grid-row: 2;
+    border-top: 1px solid var(--color-black-20);
+  }
+
+  .coach-search-button {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .desktop-search-label {
+    display: none;
+  }
+
+  .mobile-search-icon {
+    display: flex;
+  }
+
+  .sports-filters {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-heading h1 {
+    font-size: 32px;
+  }
+
+  .sport-filter {
+    font-size: 10px;
+    padding-inline: 9px;
+  }
+}
+
+
+/* ==========================================
+   HERO TYPOGRAPHY - FIGMA MATCH
+========================================== */
+
+/* Coach Directory */
+.hero-eyebrow {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+/* Hero description */
+.hero-description {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+
+/* ==========================================
+   SEARCH FILTER - FIGMA MATCH
+========================================== */
+
+/* Sport category icon */
+.search-field .category-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--color-secondary-200);
+}
+
+
+/* ==========================================
+   SPORT FILTER CHIPS - FIGMA MATCH
+========================================== */
+
+.sport-filter {
+  min-height: 42px;
+  padding: 12px 16px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 100px;
+
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   SEARCH BUTTON - FIGMA MATCH
+========================================== */
+
+.coach-search-button {
+  min-height: 48px;
+  padding: 16px 32px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   SEARCH FILTER - FIGMA ALIGNMENT (UPDATED)
+   Scoped to the CoachNivo hero search only.
+========================================== */
+
+.coach-search {
+  width: 100%;
+  min-height: 64px;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 119px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 16px;
+}
+
+.coach-search .search-field {
+  min-width: 0;
+  width: 100%;
+  height: 48px;
+  gap: 16px;
+  padding: 8px 8px 8px 16px;
+}
+
+.coach-search .category-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  color: var(--color-secondary-200);
+}
+
+.coach-search .search-field select,
+.coach-search .search-field input {
+  min-width: 0;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  color: var(--color-primary-80);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.coach-search .search-field select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.coach-search .search-field select:invalid {
+  color: var(--color-primary-80);
+}
+
+.coach-search .search-field input::placeholder {
+  color: var(--color-primary-80);
+  opacity: 1;
+}
+
+.coach-search .field-chevron {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-80);
+}
+
+.coach-search .field-chevron svg {
+  width: 18px;
+  height: 18px;
+}
+
+.coach-search .search-divider {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: var(--color-black-20);
+}
+
+.coach-search .location-field {
+  gap: 16px;
+  padding: 8px 8px 8px 16px;
+}
+
+.coach-search .location-icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-secondary-200);
+}
+
+.coach-search .location-icon-svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.coach-search .current-location-button {
+  display: inline-flex;
+  width: 48px;
+  height: 40px;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-secondary-20);
+  color: var(--color-secondary-200);
+}
+
+.coach-search .current-location-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.coach-search .coach-search-button {
+  width: 119px;
+  min-width: 119px;
+  height: 48px;
+  min-height: 48px;
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-secondary-200);
+  color: var(--color-white-100);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.coach-search .desktop-search-label {
+  display: inline;
+}
+
+.coach-search .mobile-search-icon {
+  display: none;
+}
+
+/* ==========================================
+   SPORT FILTER CHIPS - FIGMA ALIGNMENT
+========================================== */
+
+.sports-filters {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sports-filters .sport-filter {
+  min-height: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-white-60);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--color-white-100);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.sports-filters .sport-filter svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+.sports-filters .sport-filter:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+/* Tablet and mobile: retain the existing stacked search layout. */
+@media (max-width: 768px) {
+  .coach-search {
+    grid-template-columns: minmax(0, 1fr) 48px;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .coach-search .search-divider {
+    display: none;
+  }
+
+  .coach-search .category-field {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .coach-search .location-field {
+    grid-column: 1;
+    grid-row: 2;
+    border-top: 1px solid var(--color-black-20);
+  }
+
+  .coach-search .coach-search-button {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    width: 48px;
+    min-width: 48px;
+    padding: 0;
+  }
+
+  .coach-search .desktop-search-label {
+    display: none;
+  }
+
+  .coach-search .mobile-search-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sports-filters {
+    justify-content: center;
+  }
+
+  .sports-filters .sport-filter {
+    min-height: 38px;
+    height: 38px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sports-filters .sport-filter {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+}
+
+
+/* FINAL SEARCH BAR FIX — Figma desktop dimensions
+   These rules intentionally come last so earlier hero styles cannot override them.
+*/
+.coach-search {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  height: 64px;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 119px;
+  grid-template-rows: 48px;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 0;
+  padding: 8px;
+  overflow: visible;
+}
+
+.coach-search > .category-field {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 8px 8px 16px;
+}
+
+.coach-search > .search-divider {
+  grid-column: 2;
+  grid-row: 1;
+  width: 1px;
+  height: 32px;
+  justify-self: center;
+  background: var(--color-black-20);
+}
+
+.coach-search > .location-field {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 8px 8px 16px;
+  border: 0;
+}
+
+.coach-search .category-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  max-width: 24px;
+  flex: 0 0 24px;
+}
+
+.coach-search .search-field select,
+.coach-search .search-field input {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  height: 24px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-primary-80);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.coach-search .search-field select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.coach-search .field-chevron {
+  display: inline-flex;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.coach-search .field-chevron svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.coach-search .coach-location-icon {
+  display: inline-flex;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-secondary-200);
+}
+
+.coach-search .location-icon-svg {
+  display: block;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  max-width: 20px;
+  min-height: 20px;
+  max-height: 20px;
+}
+
+.coach-search .current-location-button {
+  display: inline-flex;
+  flex: 0 0 48px;
+  width: 48px;
+  min-width: 48px;
+  max-width: 48px;
+  height: 40px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-secondary-20);
+  color: var(--color-secondary-200);
+  cursor: pointer;
+}
+
+.coach-search .current-location-button svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.coach-search > .coach-search-button {
+  grid-column: 4;
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
+  display: inline-flex;
+  flex: 0 0 119px;
+  width: 119px;
+  min-width: 119px;
+  max-width: 119px;
+  height: 48px;
+  min-height: 48px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-secondary-200);
+  color: var(--color-white-100);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.coach-search .desktop-search-label {
+  display: inline;
+}
+
+.coach-search .mobile-search-icon {
+  display: none;
+}
+
+/* Keep the existing mobile stacked layout intact. */
+@media (max-width: 768px) {
+  .coach-search {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    row-gap: 8px;
+    padding: 8px;
+  }
+
+  .coach-search > .category-field {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .coach-search > .search-divider {
+    display: none;
+  }
+
+  .coach-search > .location-field {
+    grid-column: 1;
+    grid-row: 2;
+    border-top: 1px solid var(--color-black-20);
+  }
+
+  .coach-search > .coach-search-button {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    justify-self: stretch;
+    align-self: center;
+    flex: 0 0 48px;
+    width: 48px;
+    min-width: 48px;
+    max-width: 48px;
+    padding: 0;
+  }
+
+  .coach-search .desktop-search-label {
+    display: none;
+  }
+
+  .coach-search .mobile-search-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+
+/* ==========================================
+   COACHNIVO HERO - FINAL POLISH
+   Description + Custom Sport Dropdown
+========================================== */
+
+/* Keep hero description on one line on desktop */
+.hero-description {
+  width: 100%;
+  max-width: 700px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Custom sport dropdown */
+.coach-search .sport-dropdown {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Dropdown trigger */
+.sport-dropdown-trigger {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-primary-80);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sport-dropdown-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Chevron animation */
+.sport-dropdown-trigger .field-chevron {
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.sport-dropdown.is-open .field-chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.sport-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -12px;
+  z-index: 200;
+  width: min(360px, calc(100vw - 48px));
+  padding: 12px;
+  background: var(--color-white-100);
+  border: 1px solid #eeeeee;
+  border-radius: 14px;
+  box-shadow:
+    0 12px 32px rgb(10 28 45 / 12%),
+    0 3px 8px rgb(10 28 45 / 5%);
+
+  animation: sport-dropdown-enter 180ms ease-out;
+  transform-origin: top left;
+}
+
+/* Smooth dropdown animation */
+@keyframes sport-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Search input inside dropdown */
+.sport-dropdown-search {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e8e8e8;
+  border-radius: 9px;
+  background: #fafafa;
+  color: var(--color-primary-80);
+}
+
+.sport-dropdown-search svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.sport-dropdown-search input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-primary-200);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+}
+
+.sport-dropdown-search input::placeholder {
+  color: #9299a1;
+}
+
+/* Scrollable sports list */
+.sport-dropdown-options {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Individual options */
+.sport-dropdown-option {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primary-200);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.sport-dropdown-option:hover {
+  background: var(--color-secondary-20);
+  color: var(--color-secondary-200);
+}
+
+.sport-option-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-secondary-200);
+}
+
+.sport-option-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sport-dropdown-option.selected {
+  background: var(--color-secondary-20);
+  color: var(--color-secondary-200);
+  font-weight: 600;
+}
+
+.sport-option-check {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  color: var(--color-secondary-200);
+}
+
+.sport-option-check svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Empty search state */
+.sport-dropdown-empty {
+  padding: 18px 10px;
+  color: var(--color-primary-80);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Keyboard accessibility */
+.sport-dropdown-trigger:focus-visible,
+.sport-dropdown-option:focus-visible {
+  outline: 2px solid var(--color-secondary-200);
+  outline-offset: 3px;
+}
+
+/* Selected popular sport */
+.sports-filters .sport-filter.active {
+  background: rgb(255 255 255 / 20%);
+  border-color: var(--color-white-100);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero-description {
+    max-width: 700px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-description {
+    max-width: 100%;
+    white-space: normal;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .coach-search .sport-dropdown {
+    width: 100%;
+  }
+
+  .sport-dropdown-menu {
+    left: 0;
+    width: min(360px, calc(100vw - 64px));
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .sport-dropdown-menu {
+    animation: none;
+  }
+
+  .sport-dropdown-trigger .field-chevron {
+    transition: none;
+  }
+}
+
+/* Figma spacing: Search bar to sports filter pills */
+.hero-container .coach-search {
+  margin-bottom: 24px;
+}
+
+/* Keep sports pills aligned with the search bar */
+.hero-container .sports-filters {
+  margin-top: 0;
+  gap: 8px;
 }
