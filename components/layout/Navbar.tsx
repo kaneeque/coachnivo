@@ -6,19 +6,26 @@ import Link from "next/link";
 import { useState } from "react";
 
 const navigationLinks = [
-  { label: "Find A Coach", href: "#coach-listing" },
-  { label: "Become A Coach", href: "#become-a-coach" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Resources", href: "#resources" },
+  { label: "Find A Coach", href: "/#coach-listing" },
+  { label: "Become A Coach", href: "/#become-a-coach" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Resources", href: "/#resources" },
 ];
 
-export default function Navbar() {
+export default function Navbar({
+  variant = "solid",
+}: {
+  /** "overlay" floats transparently above a hero image (coach profile) */
+  variant?: "solid" | "overlay";
+}) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className="site-header">
+    <header
+      className={`site-header ${variant === "overlay" ? "site-header-overlay" : ""}`}
+    >
       <nav className="navbar container" aria-label="Main navigation">
 
         {/* Brand logo */}

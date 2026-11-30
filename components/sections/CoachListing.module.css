@@ -11,7 +11,7 @@
   position: relative;
   display: block;
   width: 100%;
-  padding: 32px 0 96px;
+  padding: 90px 0 96px;
   margin: 0;
   background: #ffffff;
   box-sizing: border-box;
@@ -30,7 +30,7 @@
 .coachCategory {
   display: block;
   width: 100%;
-  margin: 0 0 20px;
+  margin: 0 0 42px;
 }
 
 .coachCategory:last-child {
@@ -42,9 +42,9 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   gap: 16px;
-  margin-bottom: 12px;
+  margin-bottom: 34px;
 }
 
 .categoryTitle {
@@ -53,8 +53,7 @@
   font-family: var(--font-outfit), sans-serif;
   font-size: 32px;
   font-weight: 700;
-  line-height: 40px;
-  letter-spacing: -0.32px;
+  line-height: 44px;
 }
 
 /* =====================================================
@@ -149,7 +148,7 @@
 
   overflow: hidden;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
 
   background: #0a1c2d;
 
@@ -178,6 +177,32 @@
   z-index: 0;
 }
 
+/* Stretched link so the entire card is clickable */
+.coachLink {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+
+.coachLink:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -6px;
+}
+
+/* Square source photo framed exactly like Figma: 450px wide, offset (-64px, -24px) in a 322×400 card */
+.coachImageFramed {
+  position: absolute;
+  z-index: 0;
+  top: -6%;
+  left: -19.88%;
+  display: block;
+  width: 139.75%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
 /* =====================================================
    DARK IMAGE OVERLAY
 ===================================================== */
@@ -189,9 +214,9 @@
 
   background: linear-gradient(
     180deg,
-    rgba(10, 28, 45, 0) 35%,
-    rgba(10, 28, 45, 0.15) 55%,
-    rgba(10, 28, 45, 0.88) 100%
+    rgba(10, 28, 45, 0) 40%,
+    rgba(10, 28, 45, 0.45) 65%,
+    rgba(10, 28, 45, 0.92) 100%
   );
 
   pointer-events: none;
@@ -205,66 +230,47 @@
   position: absolute;
   z-index: 2;
 
-  right: 12px;
-  bottom: 12px;
-  left: 12px;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 7px;
+  gap: 8px;
 
   min-width: 0;
   color: #ffffff;
 }
 
-/* Coach name */
+/* Coach name + verified badge */
 
 .coachName {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
   width: 100%;
-  margin: 0;
+  margin: 0 0 4px;
 
   color: #ffffff;
   font-family: var(--font-outfit), sans-serif;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 24px;
+}
 
+.coachName span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* Location */
-
-.coachLocation {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-
-  width: 100%;
-  min-width: 0;
-
-  color: #ffffff;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-}
-
-.coachLocation svg {
+.verifiedIcon {
   display: block;
-  width: 14px;
-  height: 14px;
-  min-width: 14px;
-  flex: 0 0 14px;
-  color: #ffffff;
-}
-
-.coachLocation span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
 }
 
 /* Sport chip */
@@ -272,22 +278,29 @@
 .coachSport {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
 
   width: fit-content;
-  min-height: 24px;
-  padding: 3px 9px;
+  height: 26px;
+  padding: 0 11px 0 10px;
 
   border-radius: 100px;
   background: #ec5728;
 
   color: #ffffff;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 16px;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
 
   white-space: nowrap;
+}
+
+.coachSport svg {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
 }
 
 /* Rating */
@@ -295,32 +308,31 @@
 .coachRating {
   display: flex;
   align-items: center;
-  gap: 4px;
-
-  min-height: 18px;
+  gap: 3px;
+  margin-top: 3px;
 
   color: #ffffff;
   font-family: var(--font-inter), sans-serif;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 16px;
+  line-height: 24px;
 }
 
 .coachRating svg {
   display: block;
-  width: 13px;
-  height: 13px;
-  min-width: 13px;
-  flex: 0 0 13px;
-  color: #ffb52e;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  color: #ec5728;
 }
 
 .ratingValue {
-  color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .reviewCount {
-  color: rgba(255, 255, 255, 0.85);
+  margin-left: 2px;
+  color: rgba(255, 255, 255, 0.8);
   font-weight: 400;
 }
 
@@ -329,11 +341,11 @@
 .coachFee {
   margin: 0;
 
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.8);
   font-family: var(--font-inter), sans-serif;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 18px;
+  line-height: 24px;
 }
 
 .coachFee strong {

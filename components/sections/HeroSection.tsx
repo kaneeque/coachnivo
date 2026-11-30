@@ -42,16 +42,10 @@ function LocationIcon() {
       aria-hidden="true"
     >
       <path
-        d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <circle
-        cx="12"
-        cy="10"
-        r="2.5"
-        stroke="currentColor"
-        strokeWidth="2"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 1.5a8 8 0 0 0-8 8c0 5.6 8 13 8 13s8-7.400 8-13a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"
+        fill="currentColor"
       />
     </svg>
   );

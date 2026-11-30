@@ -392,8 +392,7 @@ img {
 
 .hero-section {
   width: 100%;
-  min-height: 458px;
-  padding: 32px 0 64px;
+  padding: 64px 0 64px;
   background: var(--color-secondary-200);
   border-radius: 0 0 32px 32px;
 }
@@ -415,6 +414,7 @@ img {
   align-items: center;
   text-align: center;
   gap: 8px;
+  margin-bottom: 24px;
 }
 
 .hero-eyebrow {
@@ -440,6 +440,7 @@ img {
 .hero-description {
   width: 100%;
   max-width: 446px;
+  margin-top: 8px;
   color: var(--color-white-100);
   font-family: var(--font-body), sans-serif;
   font-size: 16px;
@@ -1497,4 +1498,103 @@ img {
 .hero-container .sports-filters {
   margin-top: 0;
   gap: 8px;
+}
+
+
+/* ==========================================
+   FIGMA PIXEL MATCH — desktop (1:1 measured from
+   "Coach page-desktop", 1440px frame)
+   Keep this block last so it wins over earlier layers.
+========================================== */
+
+/* Tailwind's built-in .container caps max-width at 1280px; Figma uses 1312px. */
+.container {
+  max-width: none;
+}
+
+@media (min-width: 769px) {
+  /* Navbar buttons: 16px text, 93px / 108px wide, 10px apart */
+  .navbar-actions {
+    gap: 10px;
+  }
+
+  .nav-login,
+  .nav-signup {
+    min-width: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .nav-login {
+    width: 93px;
+  }
+
+  .nav-signup {
+    width: 108px;
+  }
+
+  /* Hero text */
+  .navbar-logo img {
+    transform: translateX(2px);
+  }
+
+  .navbar-links {
+    transform: translate(-1px, 1px);
+  }
+
+  .hero-heading h1 {
+    position: relative;
+    top: 0;
+    left: -1px;
+  }
+
+  .hero-description {
+    position: relative;
+    left: -1px;
+  }
+
+  /* Figma spaces the filter pills 9px apart */
+  .hero-container .sports-filters {
+    gap: 9px;
+  }
+
+  /* Cricket pill is 115px wide in Figma (icon box 1px wider) */
+  .sports-filters .sport-filter:nth-child(7) {
+    padding-right: 17px;
+  }
+
+  /* Search bar: 569 | divider | 559 | 119 button, 16px gaps */
+  .coach-search {
+    grid-template-columns: minmax(0, 569fr) 1px minmax(0, 559fr) 119px;
+    column-gap: 16px;
+  }
+
+  .coach-search > .category-field {
+    gap: 8px;
+  }
+
+  .coach-search > .location-field {
+    gap: 7px;
+    padding: 0 0 0 6px;
+  }
+
+  /* Figma shows no dropdown chevron in the category field */
+  .coach-search .field-chevron {
+    display: none;
+  }
+
+  .coach-search .current-location-button {
+    height: 48px;
+    min-height: 48px;
+  }
+}
+
+/* Transparent navbar floating over the coach profile cover image */
+.site-header.site-header-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: transparent;
 }
