@@ -583,18 +583,14 @@
   mix-blend-mode: lighten;
 }
 
-.appScreen {
+.appVideo {
   position: absolute;
   inset: 0;
   display: block;
   width: 350px;
   height: 730px;
-  opacity: 0;
-  transition: opacity 160ms ease;
-}
-
-.appScreenActive {
-  opacity: 1;
+  object-fit: cover;
+  object-position: center;
 }
 
 .appCard {

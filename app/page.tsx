@@ -12,17 +12,13 @@ import AppDownload from "@/components/sections/AppDownload";
 export default function HomePage() {
   return (
     <>
-      {/* Website navigation */}
       <Navbar />
 
       <main>
-        {/* Find a Coach hero section */}
         <HeroSection />
 
-        {/* Coach carousels by sport */}
         <CoachListing />
 
-        {/* Scroll-driven "How it works" steps */}
         <HowItWorks />
 
         <Verification />
