@@ -1,70 +1,20 @@
 
 "use client";
 
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Icon from "@/components/ui/Icon";
 
 const sports = [
-  { label: "Football", icon: "football" },
-  { label: "Swimming", icon: "swimming" },
-  { label: "Basketball", icon: "basketball" },
-  { label: "Netball", icon: "netball" },
-  { label: "AFL", icon: "afl" },
-  { label: "Tennis", icon: "tennis" },
-  { label: "Cricket", icon: "cricket" },
-  { label: "Rugby League", icon: "rugby" },
+  { id: "football", label: "Football", icon: "football" },
+  { id: "swimming", label: "Swimming", icon: "swimming" },
+  { id: "basketball", label: "Basketball", icon: "basketball" },
+  { id: "netball", label: "Netball", icon: "netball" },
+  { id: "afl", label: "AFL", icon: "afl" },
+  { id: "tennis", label: "Tennis", icon: "tennis" },
+  { id: "cricket", label: "Cricket", icon: "cricket" },
+  { id: "rugby", label: "Rugby League", icon: "rugby" },
 ];
-
-function CategoryIcon() {
-  return (
-    <svg
-      className="category-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="10" fill="currentColor" />
-      <path
-        d="M5.1 5.8c4.8 2.5 8.2 6.7 10.1 12.8M3 11.2c5.5-.9 11.2.2 16.1 3.1M8.2 2.8c3.1 4.2 5.2 9.6 5.6 17.7M17.8 4.6c-4.1 2.4-7.2 6.2-9.2 11.5"
-        stroke="#FFFFFF"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function LocationIcon() {
-  return (
-    <svg
-      className="location-icon-svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12 1.5a8 8 0 0 0-8 8c0 5.6 8 13 8 13s8-7.400 8-13a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function CurrentLocationIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="6.5" stroke="currentColor" strokeWidth="2" />
-      <circle cx="12" cy="12" r="2" fill="currentColor" />
-      <path
-        d="M12 2v3M12 19v3M2 12h3M19 12h3"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 function ChevronDownIcon() {
   return (
@@ -113,6 +63,17 @@ function SearchIcon() {
     </svg>
   );
 }
+
+const pillIcons: Record<string, string> = {
+  football: "/icons/sports/proicons_soccer.svg",
+  swimming: "/icons/sports/osmic_swimming-14.svg",
+  basketball: "/icons/sports/streamline-plump_ball.svg",
+  netball: "/icons/sports/solar_volleyball-outline.svg",
+  tennis: "/icons/sports/boxicons_tennis-ball.svg",
+  cricket: "/icons/sports/ic_sharp-sports-cricket.svg",
+  afl: "/icons/sports/solar_rugby-bold.svg",
+  rugby: "/icons/sports/solar_rugby-bold.svg",
+};
 
 function SportIcon({ type }: { type: string }) {
   switch (type) {
@@ -214,9 +175,11 @@ function SportIcon({ type }: { type: string }) {
 function SportDropdown({
   selectedSport,
   onSelect,
+  onClear,
 }: {
   selectedSport: string;
   onSelect: (sport: string) => void;
+  onClear: () => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -287,6 +250,19 @@ function SportDropdown({
         </span>
       </button>
 
+      {selectedSport && (
+        <button
+          type="button"
+          className="sport-dropdown-clear"
+          aria-label={`Clear ${selectedSport} filter`}
+          onClick={onClear}
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </button>
+      )}
+
       {isOpen && (
         <div className="sport-dropdown-menu">
           <div className="sport-dropdown-search">
@@ -296,6 +272,12 @@ function SportDropdown({
               placeholder="Search sports..."
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter") return;
+
+                event.preventDefault();
+                if (filteredSports[0]) handleSelect(filteredSports[0].label);
+              }}
               aria-label="Search sports"
               autoFocus
             />
@@ -340,20 +322,40 @@ function SportDropdown({
 }
 
 export default function HeroSection() {
-  const [selectedSport, setSelectedSport] = useState("");
-  const [location, setLocation] = useState("");
+  const params = useSearchParams();
+  const sport = params.get("sport") ?? "";
+  const location = params.get("location") ?? "";
+
+  return <HeroSectionView key={`${sport}|${location}`} sport={sport} location={location} />;
+}
+
+export function HeroSectionView({ sport = "", location: initialLocation = "" }: { sport?: string; location?: string }) {
+  const router = useRouter();
+  const [selectedSport, setSelectedSport] = useState(
+    sports.find((item) => item.id === sport)?.label ?? "",
+  );
+  const [location, setLocation] = useState(initialLocation);
+
+  function applySearch(sportLabel: string, place: string) {
+    const query = new URLSearchParams();
+    const typedSport = sports.find((item) => item.label.toLowerCase() === place.trim().toLowerCase());
+    const id = sports.find((item) => item.label === sportLabel)?.id ?? typedSport?.id;
+    if (typedSport) place = "";
+
+    if (id) query.set("sport", id);
+    if (place.trim()) query.set("location", place.trim());
+
+    const search = query.toString();
+    router.push(`/${search ? `?${search}` : ""}#coach-listing`);
+  }
 
   function handleSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    // Connect this to your coach directory search when the listing API is ready.
-    console.log({
-      sport: selectedSport,
-      location: location.trim(),
-    });
+    applySearch(selectedSport, location);
   }
 
   return (
+    <>
     <section className="hero-section" aria-labelledby="hero-title">
       <div className="hero-container container">
 
@@ -375,11 +377,18 @@ export default function HeroSection() {
           onSubmit={handleSearch}
         >
           <div className="search-field category-field">
-            <CategoryIcon />
+            <Icon src="/icons/DribbbleLogo.svg" width={24} className="category-icon" />
 
             <SportDropdown
               selectedSport={selectedSport}
-              onSelect={setSelectedSport}
+              onClear={() => {
+                setSelectedSport("");
+                applySearch("", location);
+              }}
+              onSelect={(label) => {
+                setSelectedSport(label);
+                applySearch(label, location);
+              }}
             />
           </div>
 
@@ -387,7 +396,7 @@ export default function HeroSection() {
 
           <div className="search-field location-field">
             <span className="coach-location-icon" aria-hidden="true">
-              <LocationIcon />
+              <Icon src="/icons/MapPin.svg" width={22} className="location-icon-svg" />
             </span>
 
             <label htmlFor="coach-location" className="sr-only">
@@ -409,7 +418,7 @@ export default function HeroSection() {
               aria-label="Use current location"
               title="Use current location"
             >
-              <CurrentLocationIcon />
+              <Icon src="/icons/fa7-solid_location.svg" width={48} />
             </button>
           </div>
 
@@ -430,10 +439,14 @@ export default function HeroSection() {
                 selectedSport === sport.label ? "active" : ""
               }`}
               key={sport.label}
-              onClick={() => setSelectedSport(sport.label)}
+              onClick={() => {
+                const next = selectedSport === sport.label ? "" : sport.label;
+                setSelectedSport(next);
+                applySearch(next, location);
+              }}
               aria-pressed={selectedSport === sport.label}
             >
-              <SportIcon type={sport.icon} />
+              <Icon src={pillIcons[sport.icon]} width={16} />
               <span>{sport.label}</span>
             </button>
           ))}
@@ -441,5 +454,24 @@ export default function HeroSection() {
 
       </div>
     </section>
+
+    <div className="hero-sports-select">
+      <select
+        aria-label="Filter by sport"
+        value={selectedSport}
+        onChange={(event) => {
+          setSelectedSport(event.target.value);
+          applySearch(event.target.value, location);
+        }}
+      >
+        <option value="">Sports</option>
+        {sports.map((sport) => (
+          <option key={sport.id} value={sport.label}>
+            {sport.label}
+          </option>
+        ))}
+      </select>
+    </div>
+    </>
   );
 }

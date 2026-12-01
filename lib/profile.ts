@@ -1,4 +1,4 @@
-import type { Coach } from "@/lib/coaches";
+import { getCategory, type Coach } from "@/lib/coaches";
 
 export interface CoachPackage {
   id: string;
@@ -27,8 +27,8 @@ export interface CoachProfileData {
   sidebarRating: string;
   sidebarReviews: number;
   startingFrom: number;
-  /** avatar image; Isla uses the portrait from the Figma file */
-  avatar: { src: string; circle: boolean };
+  /** avatar image, same photo as the coach card */
+  avatar: { src: string };
   packages: CoachPackage[];
 }
 
@@ -38,11 +38,7 @@ const sportTags: Record<string, string[]> = {
   afl: ["AFL", "Football"],
 };
 
-const sportLabel: Record<string, string> = {
-  tennis: "Tennis",
-  basketball: "Basketball",
-  afl: "AFL",
-};
+const categoryTitle = (id: string) => getCategory(id)?.title ?? id;
 
 /**
  * Builds the profile view-model. Values for Isla Ferguson (tennis) are the ones shown in
@@ -56,12 +52,12 @@ export function buildProfile(coach: Coach): CoachProfileData {
     : `${coach.name.split(" ")[0].toLowerCase()}.${coach.category}`;
   const tags = isFigmaCoach
     ? ["Table Tennis", "Badminton"]
-    : (sportTags[coach.category] ?? [coach.sport]);
+    : (sportTags[coach.category] ?? [categoryTitle(coach.category)]);
 
   const pkg = (id: string): CoachPackage => ({
     id,
     title: "1:1 Court Session Basic Ball Control",
-    sport: isFigmaCoach ? "Basketball" : (sportLabel[coach.category] ?? coach.sport),
+    sport: isFigmaCoach ? "Basketball" : categoryTitle(coach.category),
     format: "1:1 Coaching",
     price: 72,
     duration: "60 min",
@@ -74,7 +70,7 @@ export function buildProfile(coach: Coach): CoachProfileData {
     coach,
     firstName,
     handle: `@${handleBase}`,
-    location: "Chatswood, Sydney",
+    location: coach.location,
     tags: tags.map((label, index) => ({
       label,
       icon: index === 0 ? "activity" : "medal",
@@ -88,9 +84,7 @@ export function buildProfile(coach: Coach): CoachProfileData {
     sidebarRating: "4.9",
     sidebarReviews: 62,
     startingFrom: 62,
-    avatar: isFigmaCoach
-      ? { src: "/images/profile/avatar.png", circle: true }
-      : { src: coach.image, circle: false },
+    avatar: { src: coach.image },
     packages: [pkg("pkg-1"), pkg("pkg-2")],
   };
 }

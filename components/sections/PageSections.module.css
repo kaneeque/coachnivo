@@ -22,7 +22,7 @@
 
 .eyebrow {
   margin: 0 0 8px;
-  color: #ec5728;
+  color: var(--color-secondary-200);
   font-family: var(--font-inter), sans-serif;
   font-size: 15px;
   font-weight: 500;
@@ -32,7 +32,7 @@
 
 .title {
   margin: 0;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 48px;
   font-weight: 700;
@@ -42,7 +42,7 @@
 
 .lead {
   margin: 16px 0 0;
-  color: #3b4957;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 400;
@@ -50,7 +50,7 @@
 }
 
 .onDark .title {
-  color: #ffffff;
+  color: var(--color-white-100);
 }
 
 .onDark .lead {
@@ -68,8 +68,8 @@
   padding: 0 32px;
   border: none;
   border-radius: 8px;
-  background: #ec5728;
-  color: #ffffff;
+  background: var(--color-secondary-200);
+  color: var(--color-white-100);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 600;
@@ -79,7 +79,7 @@
 }
 
 .button:hover {
-  background: #d9471c;
+  background: var(--color-secondary-hover);
 }
 
 .button:active {
@@ -89,12 +89,12 @@
 .button:focus-visible,
 .toggle:focus-visible,
 .accordionTrigger:focus-visible {
-  outline: 2px solid #0a1c2d;
+  outline: 2px solid var(--color-primary-200);
   outline-offset: 3px;
 }
 
 .onDark .button:focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--color-white-100);
 }
 
 /* =====================================================
@@ -103,7 +103,7 @@
 
 .how {
   position: relative;
-  background: #0a1c2d;
+  background: var(--color-primary-200);
 }
 
 /* Heading + CTA stay pinned underneath the sliding cards */
@@ -171,17 +171,17 @@
 }
 
 .stepLight {
-  background: #ffffff;
-  box-shadow: 1px 0 0 #ffffff;
-  --step-accent: #ec5728;
-  --step-body: #3b4957;
+  background: var(--color-white-100);
+  box-shadow: 1px 0 0 var(--color-white-100);
+  --step-accent: var(--color-secondary-200);
+  --step-body: var(--color-primary-80);
 }
 
 .stepAccent {
-  background: #ec5728;
-  box-shadow: 1px 0 0 #ec5728;
-  --step-accent: #ffffff;
-  --step-body: #ffffff;
+  background: var(--color-secondary-200);
+  box-shadow: 1px 0 0 var(--color-secondary-200);
+  --step-accent: var(--color-white-100);
+  --step-body: var(--color-white-100);
 }
 
 .stepNumber {
@@ -258,19 +258,19 @@
   min-height: 296px;
   padding: 24px;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 .verifyIcon {
   display: block;
-  width: 48px;
-  height: 48px;
-  color: #ec5728;
+  width: 56px;
+  height: 56px;
+  margin: 0 0 -8px; /* Figma icon frame is 56px tall; the text below keeps its original position */
 }
 
 .cardTitle {
   margin: 0 0 12px;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 24px;
   font-weight: 700;
@@ -279,7 +279,7 @@
 
 .cardBody {
   margin: 0;
-  color: #3b4957;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 400;
@@ -298,7 +298,7 @@
 
 .choose {
   padding: 96px 0 71px;
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 .chooseGrid {
@@ -343,7 +343,7 @@
   padding: 24px 0;
   border: none;
   background: none;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 28px;
   font-weight: 700;
@@ -353,7 +353,7 @@
 }
 
 .accordionItem.isOpen .accordionTrigger {
-  color: #ec5728;
+  color: var(--color-secondary-200);
   padding-bottom: 15px;
 }
 
@@ -365,13 +365,13 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #ec5728;
-  color: #ffffff;
+  background: var(--color-secondary-200);
+  color: var(--color-white-100);
   transition: background 180ms ease, transform 240ms ease;
 }
 
 .accordionTrigger:hover .toggle {
-  background: #d9471c;
+  background: var(--color-secondary-hover);
 }
 
 .toggle svg {
@@ -399,7 +399,7 @@
   max-width: 560px;
   margin: 0;
   padding-bottom: 24px;
-  color: #3b4957;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   line-height: 24px;
@@ -423,7 +423,7 @@
 
 .sessions {
   padding: 96px 0;
-  background: #0a1c2d;
+  background: var(--color-primary-200);
 }
 
 .sessions .lead {
@@ -442,7 +442,7 @@
   flex-direction: column;
   padding: 31px 32px 8px;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 .sessionCard .cardTitle {
@@ -486,7 +486,7 @@
 
 .faq {
   padding: 96px 0 71px;
-  background: #ffffff;
+  background: var(--color-white-100);
   overflow-x: clip;
 }
 
@@ -497,7 +497,7 @@
 }
 
 .faqPink .faqItem + .faqItem::before {
-  background: #cecece;
+  background: var(--color-black-20);
 }
 
 .faqList {
@@ -546,7 +546,7 @@
 
 .app {
   padding: 83px 0 0;
-  background: #00091b;
+  background: var(--color-footer-background);
   overflow: hidden;
 }
 
@@ -564,7 +564,7 @@
 }
 
 .appCopy .title {
-  color: #ffffff;
+  color: var(--color-white-100);
   max-width: 440px;
 }
 
@@ -575,20 +575,24 @@
 
 .appPhone {
   position: relative;
-  width: 350px;
-  height: 730px;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 350 / 730;
   /* Figma's phone frame sits 5px left of the page centre */
   transform: translateX(-5px);
   /* the captured drop-shadow is darker than the section; lighten keeps only the phone */
   mix-blend-mode: lighten;
 }
 
+/* The captured phone is drawn 1.11x larger than the 350x730 slot in Figma (329x678 body). */
 .appVideo {
   position: absolute;
-  inset: 0;
+  top: -5.97%;
+  left: -4.31%;
   display: block;
-  width: 350px;
-  height: 730px;
+  width: 111.14%;
+  max-width: none;
+  height: 111.1%;
   object-fit: cover;
   object-position: center;
 }
@@ -598,7 +602,7 @@
   width: 431px;
   padding: 24px;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 .qrRow {
@@ -612,15 +616,17 @@
 .qrImage {
   display: block;
   flex: 0 0 130px;
+  box-sizing: border-box;
   width: 130px;
   height: 130px;
+  padding: 12px;
   border: 1px solid #d9dcdf;
   border-radius: 6px;
 }
 
 .qrText {
   margin: 38px 0 0;
-  color: #3b4957;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   line-height: 24px;
@@ -628,7 +634,7 @@
 
 .storeNote {
   margin: 32px 0 24px 5px;
-  color: #3b4957;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   line-height: 24px;
@@ -640,14 +646,13 @@
 }
 
 .storeButtons .button {
-  padding: 0 24px;
-  border-radius: 8px;
+  padding: 0 32px;
+  border-radius: 12px;
 }
 
-.storeButtons svg {
+.storeButtons img {
   display: block;
-  width: 20px;
-  height: 20px;
+  flex: none;
 }
 
 /* =====================================================
@@ -657,8 +662,8 @@
 .footer {
   margin-top: -1px; /* hides a sub-pixel seam above the footer */
   padding: 102px 0 0;
-  background: #00091b;
-  color: #ffffff;
+  background: var(--color-footer-background);
+  color: var(--color-white-100);
 }
 
 .footerTop {
@@ -671,7 +676,7 @@
 .newsletterTitle {
   margin: 0;
   max-width: 438px;
-  color: #ffffff;
+  color: var(--color-white-100);
   font-family: var(--font-outfit), sans-serif;
   font-size: 24px;
   font-weight: 700;
@@ -688,7 +693,7 @@
   margin-top: 32px;
   padding: 0 8px 0 24px;
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 .newsletterForm input {
@@ -697,17 +702,17 @@
   border: none;
   outline: none;
   background: transparent;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
 }
 
 .newsletterForm input::placeholder {
-  color: #3b4957;
+  color: var(--color-primary-80);
 }
 
 .newsletterForm:focus-within {
-  box-shadow: 0 0 0 2px #ec5728;
+  box-shadow: 0 0 0 2px var(--color-secondary-200);
 }
 
 .newsletterSubmit {
@@ -718,18 +723,18 @@
   height: 40px;
   border: none;
   border-radius: 8px;
-  background: #ec5728;
-  color: #ffffff;
+  background: var(--color-secondary-200);
+  color: var(--color-white-100);
 }
 
 .newsletterSubmit:hover {
-  background: #d9471c;
+  background: var(--color-secondary-hover);
 }
 
-.newsletterSubmit svg {
+.newsletterSubmit img {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 23px;
+  height: 23px;
 }
 
 .newsletterNote {
@@ -748,11 +753,30 @@
 
 .footerHeading {
   margin: 0 0 16px;
-  color: #ffffff;
+  color: var(--color-white-100);
   font-family: var(--font-outfit), sans-serif;
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
+}
+
+.footerToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+  pointer-events: none;
+}
+
+.footerChevron {
+  display: none;
+  width: 20px;
+  height: 20px;
 }
 
 .footerLinks {
@@ -773,7 +797,7 @@
 }
 
 .footerLinks a:hover {
-  color: #ffffff;
+  color: var(--color-white-100);
 }
 
 .social {
@@ -792,8 +816,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #ffffff;
-  color: #ec5728;
+  background: var(--color-white-100);
+  color: var(--color-secondary-200);
   transition: transform 180ms ease;
 }
 
@@ -801,10 +825,10 @@
   transform: translateY(-2px);
 }
 
-.socialLink svg {
+.socialLink img {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 .footerLogo {
@@ -842,7 +866,7 @@
 }
 
 .footerBottom a:hover {
-  color: #ffffff;
+  color: var(--color-white-100);
 }
 
 /* =====================================================
@@ -864,13 +888,19 @@
     grid-template-columns: 1fr;
   }
 
+  .verifyCard {
+    justify-content: flex-start;
+    gap: 24px;
+    min-height: 0;
+  }
+
   .chooseGrid {
     grid-template-columns: 1fr;
     gap: 48px;
   }
 
   .appGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 40px;
     justify-items: center;
     text-align: center;
@@ -939,20 +969,47 @@
     width: calc(100% - 32px);
   }
 
+  .appGrid {
+    justify-items: stretch;
+    text-align: left;
+  }
+
+  .appPhone {
+    width: min(350px, 82%);
+    justify-self: center;
+  }
+
   .appCard {
     width: 100%;
+    padding: 20px;
   }
 
   .qrRow {
-    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .qrImage {
+    flex: 0 0 84px;
+    width: 84px;
+    height: 84px;
+    padding: 8px;
   }
 
   .qrText {
     margin-top: 0;
   }
 
+  .storeNote {
+    margin: 24px 0 16px;
+  }
+
   .storeButtons {
     flex-direction: column;
+  }
+
+  .storeButtons .button {
+    width: 100%;
   }
 
   .footerTop {
@@ -961,6 +1018,57 @@
 
   .footerTop > span {
     display: none;
+  }
+
+  .footerTop {
+    row-gap: 0;
+  }
+
+  .footerTop > div:first-child {
+    margin-bottom: 40px;
+  }
+
+  .footerColumn {
+    margin-top: 0;
+  }
+
+  .footerHeading {
+    margin: 0;
+  }
+
+  .footerToggle {
+    width: 100%;
+    padding: 12px 0;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .footerChevron {
+    display: block;
+    transition: transform 160ms ease;
+  }
+
+  .footerToggle[aria-expanded="true"] .footerChevron {
+    transform: rotate(180deg);
+  }
+
+  .footerLinks {
+    display: none;
+    padding-bottom: 8px;
+  }
+
+  .footerLinksOpen {
+    display: flex;
+  }
+
+  .social {
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .footerLogo {
+    margin-top: 64px;
   }
 
   .newsletterForm,

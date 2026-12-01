@@ -13,7 +13,7 @@
   width: 100%;
   padding: 90px 0 96px;
   margin: 0;
-  background: #ffffff;
+  background: var(--color-white-100);
   box-sizing: border-box;
 }
 
@@ -49,7 +49,7 @@
 
 .categoryTitle {
   margin: 0;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 32px;
   font-weight: 700;
@@ -77,14 +77,14 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: #ec5728;
-  color: #ffffff;
+  background: var(--color-secondary-200);
+  color: var(--color-white-100);
   cursor: pointer;
   transition: background 180ms ease, transform 180ms ease;
 }
 
 .navigationButton:hover {
-  background: #d9471c;
+  background: var(--color-secondary-hover);
 }
 
 .navigationButton:active {
@@ -92,14 +92,12 @@
 }
 
 .navigationButton:focus-visible {
-  outline: 2px solid #0a1c2d;
+  outline: 2px solid var(--color-primary-200);
   outline-offset: 3px;
 }
 
-.navigationButton svg {
+.navigationButton img {
   display: block;
-  width: 18px;
-  height: 18px;
   flex-shrink: 0;
 }
 
@@ -150,7 +148,7 @@
   border: none;
   border-radius: 12px;
 
-  background: #0a1c2d;
+  background: var(--color-primary-200);
 
   scroll-snap-align: start;
   box-sizing: border-box;
@@ -186,7 +184,7 @@
 }
 
 .coachLink:focus-visible {
-  outline: 3px solid #ffffff;
+  outline: 3px solid var(--color-white-100);
   outline-offset: -6px;
 }
 
@@ -214,9 +212,10 @@
 
   background: linear-gradient(
     180deg,
-    rgba(10, 28, 45, 0) 40%,
-    rgba(10, 28, 45, 0.45) 65%,
-    rgba(10, 28, 45, 0.92) 100%
+    rgba(10, 28, 45, 0) 30%,
+    rgba(10, 28, 45, 0.55) 65%,
+    rgba(10, 28, 45, 0.93) 85%,
+    rgba(10, 28, 45, 0.97) 100%
   );
 
   pointer-events: none;
@@ -240,7 +239,7 @@
   gap: 8px;
 
   min-width: 0;
-  color: #ffffff;
+  color: var(--color-white-100);
 }
 
 /* Coach name + verified badge */
@@ -253,7 +252,7 @@
   width: 100%;
   margin: 0 0 4px;
 
-  color: #ffffff;
+  color: var(--color-white-100);
   font-family: var(--font-outfit), sans-serif;
   font-size: 20px;
   font-weight: 600;
@@ -268,9 +267,9 @@
 
 .verifiedIcon {
   display: block;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
 }
 
 /* Sport chip */
@@ -285,9 +284,9 @@
   padding: 0 11px 0 10px;
 
   border-radius: 100px;
-  background: #ec5728;
+  background: var(--color-secondary-200);
 
-  color: #ffffff;
+  color: var(--color-white-100);
   font-family: var(--font-outfit), sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -296,7 +295,7 @@
   white-space: nowrap;
 }
 
-.coachSport svg {
+.coachSport img {
   display: block;
   flex: 0 0 16px;
   width: 16px;
@@ -308,22 +307,20 @@
 .coachRating {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 0;
   margin-top: 3px;
 
-  color: #ffffff;
+  color: var(--color-white-100);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   line-height: 24px;
 }
 
-.coachRating svg {
+.coachRating img {
   display: block;
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  margin-left: 2px;
-  color: #ec5728;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
 }
 
 .ratingValue {
@@ -331,7 +328,7 @@
 }
 
 .reviewCount {
-  margin-left: 2px;
+  margin-left: 8px;
   color: rgba(255, 255, 255, 0.8);
   font-weight: 400;
 }
@@ -349,7 +346,7 @@
 }
 
 .coachFee strong {
-  color: #ffffff;
+  color: var(--color-white-100);
   font-weight: 700;
 }
 
@@ -411,13 +408,13 @@
     min-width: 34px;
   }
 
-  .navigationButton svg {
+  .navigationButton img {
     width: 16px;
     height: 16px;
   }
 
   .coachCards {
-    grid-auto-columns: 82%;
+    grid-auto-columns: calc((100% - 10px) / 2);
     grid-template-rows: 380px;
     gap: 10px;
   }
@@ -430,6 +427,12 @@
   .coachName {
     font-size: 18px;
     line-height: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .coachCards {
+    grid-auto-columns: 82%;
   }
 }
 
@@ -469,4 +472,33 @@
   .navigationButton {
     transition: none;
   }
+}
+
+/* =====================================================
+   EMPTY SEARCH RESULT
+===================================================== */
+
+.emptyState {
+  padding: 64px 0;
+  color: var(--color-primary-80);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.emptyState p {
+  margin: 8px 0 24px;
+}
+
+.emptyReset {
+  height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-secondary-200);
+  color: var(--color-white-100);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
 }

@@ -1,7 +1,8 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import HeroSection from "@/components/sections/HeroSection";
-import CoachListing from "@/components/sections/CoachListing";
+import { Suspense } from "react";
+import HeroSection, { HeroSectionView } from "@/components/sections/HeroSection";
+import CoachListing, { CoachListingView } from "@/components/sections/CoachListing";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Verification from "@/components/sections/Verification";
 import ChooseCoach from "@/components/sections/ChooseCoach";
@@ -15,9 +16,13 @@ export default function HomePage() {
       <Navbar />
 
       <main>
-        <HeroSection />
+        <Suspense fallback={<HeroSectionView />}>
+          <HeroSection />
+        </Suspense>
 
-        <CoachListing />
+        <Suspense fallback={<CoachListingView />}>
+          <CoachListing />
+        </Suspense>
 
         <HowItWorks />
 

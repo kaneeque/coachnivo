@@ -4,19 +4,7 @@ import AppDownload from "@/components/sections/AppDownload";
 import Faq from "@/components/sections/Faq";
 import type { CoachProfileData } from "@/lib/profile";
 import FeaturedCoaches from "./FeaturedCoaches";
-import {
-  Activity,
-  Calendar,
-  CheckCircle,
-  Clock,
-  Medal,
-  MessageSquare,
-  PinFilled,
-  Repeat,
-  ShieldCheck,
-  StarFilled,
-  TrendingUp,
-} from "./icons";
+import Icon from "@/components/ui/Icon";
 import ProfileHero from "./ProfileHero";
 import ProfileTabs from "./ProfileTabs";
 import styles from "./Profile.module.css";
@@ -25,9 +13,9 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
   const { coach } = profile;
 
   const stats = [
-    { icon: <Clock />, value: profile.responseTime, label: "Response" },
-    { icon: <TrendingUp />, value: profile.acceptance, label: "Acceptance" },
-    { icon: <Repeat />, value: profile.repeatClients, label: "Repeat clients" },
+    { icon: <Icon src="/icons/tdesign_time.svg" width={20} />, value: profile.responseTime, label: "Response" },
+    { icon: <Icon src="/icons/streamline_graph-arrow-increase.svg" width={20} />, value: profile.acceptance, label: "Acceptance" },
+    { icon: <Icon src="/icons/hugeicons_repost.svg" width={20} />, value: profile.repeatClients, label: "Repeat clients" },
   ];
 
   return (
@@ -47,7 +35,7 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
                 <p className={styles.handleRow}>
                   <span className={styles.handle}>{profile.handle}</span>
                   <span className={styles.location}>
-                    <PinFilled />
+                    <Icon src="/icons/map-pin-outline.svg" width={14} />
                     {profile.location}
                   </span>
                 </p>
@@ -55,7 +43,7 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
                 <ul className={styles.tags} aria-label="Sports">
                   {profile.tags.map((tag) => (
                     <li key={tag.label}>
-                      {tag.icon === "activity" ? <Activity /> : <Medal />}
+                      {tag.icon === "activity" ? <Icon src="/icons/activity.svg" width={14} /> : <Icon src="/icons/award.svg" width={14} />}
                       {tag.label}
                     </li>
                   ))}
@@ -67,13 +55,13 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
                   className={styles.scoreValue}
                   aria-label={`${profile.rating} out of 5 stars`}
                 >
-                  <StarFilled />
+                  <Icon src="/icons/material-symbols-light_star-2.svg" width={26} height={23} />
                   {profile.rating}
                 </p>
                 <p className={styles.scoreReviews}>{profile.reviewCount} reviews</p>
 
                 <p className={styles.verified}>
-                  <ShieldCheck />
+                  <Icon src="/icons/boxicons_check-shield-1.svg" width={24} />
                   Verified
                   <span className={styles.verifiedCount}>{profile.verifiedChecks}</span>
                 </p>
@@ -99,18 +87,18 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
 
               <aside className={styles.booking} aria-label="Book this coach">
                 <p className={styles.bookingRating}>
-                  <StarFilled />
+                  <Icon src="/icons/material-symbols-light_star.svg" width={16} height={14} />
                   <strong>{profile.sidebarRating}</strong>
                   <span>({profile.sidebarReviews} reviews)</span>
                 </p>
 
                 <p className={styles.verifiedCoach}>
-                  <CheckCircle />
+                  <Icon src="/icons/CheckCircle.svg" width={20} />
                   Verified coach
                 </p>
 
                 <p className={styles.bookingLocation}>
-                  <PinFilled />
+                  <Icon src="/icons/map-pin-outline.svg" width={14} />
                   {profile.location}
                 </p>
 
@@ -118,18 +106,18 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
                   <p className={styles.bookingFrom}>Starting from</p>
                   <p className={styles.bookingAmount}>${profile.startingFrom}</p>
                   <p className={styles.bookingNext}>
-                    <Calendar />
+                    <Icon src="/icons/CalendarDots-1.svg" width={18} />
                     Next: Tomorrow
                   </p>
                 </div>
 
                 <button type="button" className={styles.bookingPrimary}>
-                  <Calendar />
+                  <Icon src="/icons/CalendarDots.svg" width={20} />
                   Book A Session
                 </button>
 
                 <button type="button" className={styles.bookingSecondary}>
-                  <MessageSquare />
+                  <Icon src="/icons/message-square.svg" width={16} />
                   Message {profile.firstName}
                 </button>
               </aside>

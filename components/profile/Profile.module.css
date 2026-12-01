@@ -4,7 +4,7 @@
 ===================================================== */
 
 .page {
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 .container {
@@ -64,8 +64,8 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: #ffffff;
-  color: #0a1c2d;
+  background: var(--color-white-100);
+  color: var(--color-primary-200);
   transition: transform 160ms ease;
 }
 
@@ -78,14 +78,18 @@
 .bookButton:focus-visible,
 .bookingPrimary:focus-visible,
 .bookingSecondary:focus-visible {
-  outline: 2px solid #ec5728;
+  outline: 2px solid var(--color-secondary-200);
   outline-offset: 3px;
 }
 
 .circleIcon {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+}
+
+.circleIconSaved {
+  filter: brightness(0) saturate(100%) invert(39%) sepia(86%) saturate(2400%) hue-rotate(353deg) brightness(96%);
 }
 
 .avatar {
@@ -109,7 +113,7 @@
   width: 150px;
   height: 150px;
   overflow: hidden;
-  border: 6px solid #ffffff;
+  border: 6px solid var(--color-white-100);
   border-radius: 50%;
   background: #e8ecf1;
 }
@@ -127,9 +131,9 @@
   position: relative;
   z-index: 2;
   margin-top: -32px;
-  padding: 76px 0 65px;
+  padding: 76px 0 64px;
   border-radius: 32px 32px 0 0;
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 /* ---------- identity + score ---------- */
@@ -147,7 +151,7 @@
 
 .name {
   margin: 0;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 32px;
   font-weight: 700;
@@ -174,14 +178,14 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #3b4957;
+  color: var(--color-primary-80);
 }
 
-.location svg {
+.location img {
   display: block;
-  width: 16px;
-  height: 16px;
-  color: #ec5728;
+  width: 14px;
+  height: 14px;
+  color: var(--color-secondary-200);
 }
 
 .tags {
@@ -198,10 +202,10 @@
   align-items: center;
   gap: 6px;
   height: 28px;
-  padding: 0 13px 0 10px;
+  padding: 0 13px 0 12px;
   border-radius: 100px;
   background: #fdeee9;
-  color: #ec5728;
+  color: var(--color-secondary-200);
   font-family: var(--font-inter), sans-serif;
   font-size: 12px;
   font-weight: 600;
@@ -209,10 +213,10 @@
   white-space: nowrap;
 }
 
-.tags svg {
+.tags img {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .score {
@@ -225,21 +229,21 @@
 .scoreValue {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 28px;
   font-weight: 700;
   line-height: 40px;
 }
 
-.scoreValue svg {
+.scoreValue img {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 23px;
   margin-right: -2px;
-  color: #ec5728;
+  color: var(--color-secondary-200);
 }
 
 .scoreReviews {
@@ -253,23 +257,23 @@
 .verified {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 4.5px;
   height: 36px;
   margin: auto 0 0;
-  padding: 0 8px 0 9px;
+  padding: 0 10px 0 10px;
   border-radius: 8px;
   background: #fef4ee;
-  color: #ec5728;
+  color: var(--color-secondary-200);
   font-family: var(--font-inter), sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 20px;
 }
 
-.verified svg {
+.verified img {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .verifiedCount {
@@ -279,8 +283,8 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #ec5728;
-  color: #ffffff;
+  background: var(--color-secondary-200);
+  color: var(--color-white-100);
   font-size: 12px;
   font-weight: 700;
   line-height: 16px;
@@ -312,18 +316,18 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 20px;
   font-weight: 700;
   line-height: 24px;
 }
 
-.statValue svg {
+.statValue img {
   display: block;
   width: 20px;
   height: 20px;
-  color: #ec5728;
+  color: var(--color-secondary-200);
 }
 
 .statLabel {
@@ -371,12 +375,12 @@
 }
 
 .tab:hover {
-  color: #0a1c2d;
+  color: var(--color-primary-200);
 }
 
 .tabActive {
-  background: #ffffff;
-  color: #0a1c2d;
+  background: var(--color-white-100);
+  color: var(--color-primary-200);
   box-shadow: 0 1px 3px rgba(10, 28, 45, 0.1);
 }
 
@@ -402,17 +406,17 @@
   padding: 0 9px 0 12px;
   border-radius: 8px;
   background: #f1f5f9;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
 }
 
-.availableChip svg {
+.availableChip img {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .availableHint {
@@ -425,7 +429,7 @@
 .emptyPanel {
   margin: 0;
   padding: 48px 24px;
-  border: 1px dashed #cecece;
+  border: 1px dashed var(--color-black-20);
   border-radius: 16px;
   color: #8a8f98;
   font-family: var(--font-inter), sans-serif;
@@ -444,10 +448,10 @@
 }
 
 .package {
-  padding: 33px 31px 30px;
-  border: 1px solid #cecece;
+  padding: 33px 31px 31px;
+  border: 1px solid var(--color-black-20);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 .packageHead {
@@ -465,13 +469,13 @@
   height: 68px;
   border-radius: 12px;
   background: #fef4ee;
-  color: #ec5728;
+  color: var(--color-secondary-200);
 }
 
-.packageTile svg {
+.packageTile img {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 29px;
+  height: 29px;
 }
 
 .packageText {
@@ -482,7 +486,7 @@
 
 .packageTitle {
   margin: 0;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 24px;
   font-weight: 700;
@@ -491,7 +495,7 @@
 
 .packageMeta {
   margin: 7px 0 0;
-  color: #3b4957;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   line-height: 24px;
@@ -504,7 +508,7 @@
 
 .priceValue {
   margin: 0;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 32px;
   font-weight: 700;
@@ -525,8 +529,8 @@
   align-items: center;
   gap: 40px;
   height: 40px;
-  margin: 19px 0 0;
-  padding: 0 22px;
+  margin: 18px 0 0;
+  padding: 0 20px;
   list-style: none;
   border-radius: 12px;
   background: #f1f5f9;
@@ -535,18 +539,18 @@
 .packageFacts li {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: #3b4957;
+  gap: 8px;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   line-height: 24px;
 }
 
-.packageFacts svg {
+.packageFacts img {
   display: block;
   width: 24px;
   height: 24px;
-  color: #ec5728;
+  color: var(--color-secondary-200);
 }
 
 .packageFoot {
@@ -559,22 +563,22 @@
 .nextPill {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
   height: 32px;
-  padding: 0 24px 0 17px;
+  padding: 0 25px 0 16px;
   border-radius: 8px;
   background: #f1f5f9;
-  color: #3b4957;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 600;
   line-height: 24px;
 }
 
-.nextPill svg {
+.nextPill img {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   color: #8d97a5;
 }
 
@@ -587,8 +591,8 @@
   padding: 0 20px;
   border: none;
   border-radius: 12px;
-  background: #0a1c2d;
-  color: #ffffff;
+  background: var(--color-primary-200);
+  color: var(--color-white-100);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 600;
@@ -598,28 +602,28 @@
 }
 
 .bookButton:hover {
-  background: #17334c;
+  background: var(--color-primary-hover);
 }
 
-.bookButton svg {
+.bookButton img {
   display: block;
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 14px;
 }
 
 /* ---------- booking card ---------- */
 
 .booking {
   padding: 23px 23px 24px;
-  border: 1px solid #cecece;
+  border: 1px solid var(--color-black-20);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 .bookingRating {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 3px;
   margin: 0;
   color: #8a8f98;
   font-family: var(--font-inter), sans-serif;
@@ -627,15 +631,15 @@
   line-height: 24px;
 }
 
-.bookingRating svg {
+.bookingRating img {
   display: block;
-  width: 14px;
+  width: 16px;
   height: 14px;
-  color: #ec5728;
+  color: var(--color-secondary-200);
 }
 
 .bookingRating strong {
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-weight: 700;
 }
 
@@ -645,7 +649,7 @@
   gap: 4px;
   height: 32px;
   margin: 12px 0 0;
-  padding: 0 9px 0 10px;
+  padding: 0 10.5px 0 7.5px;
   border-radius: 8px;
   background: #e6f7f0;
   color: #12b76a;
@@ -655,32 +659,32 @@
   line-height: 20px;
 }
 
-.verifiedCoach svg {
+.verifiedCoach img {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .bookingLocation {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   height: 28px;
   margin: 12px 0 0;
   padding: 0 8px;
   border-radius: 6px;
   background: #f8f9fb;
-  color: #3b4957;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   line-height: 20px;
 }
 
-.bookingLocation svg {
+.bookingLocation img {
   display: block;
-  width: 12px;
-  height: 12px;
-  color: #ec5728;
+  width: 14px;
+  height: 14px;
+  color: var(--color-secondary-200);
 }
 
 .bookingPrice {
@@ -699,7 +703,7 @@
 
 .bookingAmount {
   margin: 8px 0 0;
-  color: #0a1c2d;
+  color: var(--color-primary-200);
   font-family: var(--font-outfit), sans-serif;
   font-size: 32px;
   font-weight: 700;
@@ -710,20 +714,20 @@
 .bookingNext {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 3.5px;
   margin: 10px 0 0;
-  color: #0a1c2d;
+  color: var(--color-primary-80);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 20px;
 }
 
-.bookingNext svg {
+.bookingNext img {
   display: block;
-  width: 14px;
-  height: 14px;
-  color: #ec5728;
+  width: 18px;
+  height: 18px;
+  color: var(--color-secondary-200);
 }
 
 .bookingPrimary,
@@ -743,33 +747,38 @@
   transition: background 160ms ease, border-color 160ms ease;
 }
 
-.bookingPrimary svg,
-.bookingSecondary svg {
+.bookingPrimary img,
+.bookingSecondary img {
   display: block;
   width: 20px;
   height: 20px;
 }
 
+.bookingSecondary img {
+  width: 16px;
+  height: 16px;
+}
+
 .bookingPrimary {
   margin-top: 22px;
   border: none;
-  background: #0a1c2d;
-  color: #ffffff;
+  background: var(--color-primary-200);
+  color: var(--color-white-100);
 }
 
 .bookingPrimary:hover {
-  background: #17334c;
+  background: var(--color-primary-hover);
 }
 
 .bookingSecondary {
   margin-top: 12px;
-  border: 1px solid #cecece;
-  background: #ffffff;
-  color: #0a1c2d;
+  border: 1px solid var(--color-black-20);
+  background: var(--color-white-100);
+  color: var(--color-primary-200);
 }
 
 .bookingSecondary:hover {
-  border-color: #0a1c2d;
+  border-color: var(--color-primary-200);
 }
 
 /* =====================================================
@@ -779,7 +788,7 @@
 .featured {
   padding: 96px 0;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--color-white-100);
 }
 
 .featuredRow {
@@ -805,7 +814,7 @@
 }
 
 .featuredRow:focus-visible {
-  outline: 2px solid #ec5728;
+  outline: 2px solid var(--color-secondary-200);
   outline-offset: -2px;
 }
 
@@ -821,8 +830,8 @@
   height: 400px;
   overflow: hidden;
   border-radius: 12px;
-  background: #0a1c2d;
-  color: #ffffff;
+  background: var(--color-primary-200);
+  color: var(--color-white-100);
 }
 
 .featuredCard {
