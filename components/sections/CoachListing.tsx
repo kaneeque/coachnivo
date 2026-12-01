@@ -3,7 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { categories, type Coach } from "@/lib/coaches";
+import Icon from "@/components/ui/Icon";
+import { useRouter, useSearchParams } from "next/navigation";
+import type { Coach } from "@/lib/coaches";
+import { findCategories } from "@/lib/search";
 import { CoachCardDetails } from "./CoachCardParts";
 import styles from "./CoachListing.module.css";
 
@@ -12,16 +15,10 @@ import styles from "./CoachListing.module.css";
 ========================================= */
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d={direction === "left" ? "m14 5-7 7 7 7" : "m10 5 7 7-7 7"}
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+  return direction === "left" ? (
+    <Icon src="/icons/CaretDown-1.svg" width={20} />
+  ) : (
+    <Icon src="/icons/CaretDown.svg" width={17} />
   );
 }
 
@@ -80,6 +77,16 @@ function CoachCard({ coach, priority }: { coach: Coach; priority: boolean }) {
 ========================================= */
 
 export default function CoachListing() {
+  const params = useSearchParams();
+
+  return (
+    <CoachListingView sport={params.get("sport") ?? ""} location={params.get("location") ?? ""} />
+  );
+}
+
+export function CoachListingView({ sport = "", location = "" }: { sport?: string; location?: string }) {
+  const router = useRouter();
+  const categories = findCategories(sport, location);
   const categoryRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   // Scroll one coach card at a time.
@@ -104,6 +111,20 @@ export default function CoachListing() {
       aria-label="Browse sports coaches"
     >
       <div className={styles.listingContainer}>
+        {categories.length === 0 && (
+          <div className={styles.emptyState}>
+            <h2 className={styles.categoryTitle}>No coaches found</h2>
+            <p>Try another sport or location.</p>
+            <button
+              type="button"
+              className={styles.emptyReset}
+              onClick={() => router.push("/#coach-listing")}
+            >
+              Clear search
+            </button>
+          </div>
+        )}
+
         {categories.map((category, categoryIndex) => (
           <section
             key={category.id}

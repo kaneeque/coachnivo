@@ -12,6 +12,9 @@
   /* Secondary brand colors */
   --color-secondary-200: #EC5728;
   --color-secondary-20: #FDE6D7;
+  --color-secondary-hover: #D9471C;
+  --color-primary-hover: #17334C;
+  --color-footer-background: #00091B;
 
   /* Neutral colors */
   --color-white-100: #FFFFFF;
@@ -260,11 +263,15 @@ img {
   display: none;
   width: 40px;
   height: 40px;
-  padding: 9px;
-  border: 1px solid var(--color-white-100);
+  padding: 10px 8px;
+  border: 0;
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
+}
+
+.mobile-menu-toggle span:nth-child(3) {
+  display: none;
 }
 
 .mobile-menu-toggle span {
@@ -858,7 +865,7 @@ img {
   color: var(--color-secondary-200);
 }
 
-.coach-search .current-location-button svg {
+.coach-search .current-location-button img {
   width: 24px;
   height: 24px;
 }
@@ -920,7 +927,7 @@ img {
   white-space: nowrap;
 }
 
-.sports-filters .sport-filter svg {
+.sports-filters .sport-filter img {
   display: block;
   width: 16px;
   height: 16px;
@@ -1110,13 +1117,13 @@ img {
 
 .coach-search .location-icon-svg {
   display: block;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
-  min-width: 20px;
-  max-width: 20px;
-  min-height: 20px;
-  max-height: 20px;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  max-width: 22px;
+  min-height: 22px;
+  max-height: 22px;
 }
 
 .coach-search .current-location-button {
@@ -1125,8 +1132,8 @@ img {
   width: 48px;
   min-width: 48px;
   max-width: 48px;
-  height: 40px;
-  min-height: 40px;
+  height: 48px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   margin: 0;
@@ -1138,10 +1145,10 @@ img {
   cursor: pointer;
 }
 
-.coach-search .current-location-button svg {
+.coach-search .current-location-button img {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 48px;
+  height: 48px;
 }
 
 .coach-search > .coach-search-button {
@@ -1597,4 +1604,160 @@ img {
   right: 0;
   left: 0;
   background: transparent;
+}
+
+/* Clear the selected sport */
+.coach-search .sport-dropdown-clear {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-secondary-200);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.coach-search .sport-dropdown-clear:hover {
+  background: var(--color-secondary-20);
+}
+
+.coach-search .sport-dropdown-clear svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+
+/* ==========================================
+   HERO - MOBILE (Figma mobile frame)
+   Stacked search card with a full-width Search button;
+   the sport pills become a "Sports" select below the hero.
+========================================== */
+
+.hero-sports-select {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 0 0 8px;
+  }
+
+  .hero-section .hero-container {
+    width: calc(100% - 48px);
+    gap: 20px;
+  }
+
+  .hero-section .coach-search .field-chevron {
+    display: none;
+  }
+
+  .hero-section .hero-eyebrow {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .hero-section .hero-heading h1 {
+    font-size: clamp(36px, 12vw, 48px);
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+
+  .hero-section .hero-description {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .hero-section .coach-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    height: auto;
+    padding: 16px;
+    row-gap: 0;
+    border-radius: 16px;
+  }
+
+  .hero-section .coach-search > .category-field {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 56px;
+  }
+
+  .hero-section .coach-search > .location-field {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 56px;
+    border-top: 1px solid var(--color-black-20);
+  }
+
+  .hero-section .coach-search > .coach-search-button {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 48px;
+    margin-top: 16px;
+    border-radius: 12px;
+  }
+
+  .hero-section .coach-search .desktop-search-label {
+    display: inline;
+  }
+
+  .hero-section .coach-search .mobile-search-icon {
+    display: none;
+  }
+
+  .hero-section .sports-filters {
+    display: none;
+  }
+
+  .hero-section .coach-search > .category-field {
+    position: relative;
+  }
+
+  .hero-section .coach-search .sport-dropdown {
+    position: static;
+  }
+
+  .hero-section .coach-search .sport-dropdown-menu {
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
+  }
+
+  .hero-sports-select {
+    display: block;
+    width: calc(100% - 48px);
+    margin: 40px auto 0;
+  }
+
+  .hero-sports-select select {
+    width: 100%;
+    height: 44px;
+    padding: 0 44px 0 16px;
+    border: 1px solid var(--color-black-20);
+    border-radius: 24px;
+    background: var(--color-white-100)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1C2D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 14px center / 20px 20px;
+    color: var(--color-primary-200);
+    font-family: var(--font-inter), sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    appearance: none;
+    cursor: pointer;
+  }
 }

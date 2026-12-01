@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Heart, Share } from "./icons";
+import Icon from "@/components/ui/Icon";
 import styles from "./Profile.module.css";
 
 export default function ProfileHero({
@@ -10,7 +10,7 @@ export default function ProfileHero({
   avatar,
 }: {
   name: string;
-  avatar: { src: string; circle: boolean };
+  avatar: { src: string };
 }) {
   const [saved, setSaved] = useState(false);
   const [shareNote, setShareNote] = useState("");
@@ -53,10 +53,10 @@ export default function ProfileHero({
             aria-pressed={saved}
             onClick={() => setSaved((value) => !value)}
           >
-            <Heart
-              className={styles.circleIcon}
-              fill={saved ? "#ec5728" : "none"}
-              stroke={saved ? "#ec5728" : "currentColor"}
+            <Icon
+              src="/icons/heart.svg"
+              width={18}
+              className={saved ? `${styles.circleIcon} ${styles.circleIconSaved}` : styles.circleIcon}
             />
           </button>
 
@@ -66,7 +66,7 @@ export default function ProfileHero({
             aria-label={`Share ${name}'s profile`}
             onClick={handleShare}
           >
-            <Share className={styles.circleIcon} />
+            <Icon src="/icons/share-2.svg" width={18} className={styles.circleIcon} />
           </button>
 
           <span className={styles.srOnly} role="status">
@@ -75,19 +75,15 @@ export default function ProfileHero({
         </div>
 
         <div className={styles.avatar}>
-          {avatar.circle ? (
-            <Image src={avatar.src} alt={name} width={150} height={150} unoptimized priority />
-          ) : (
-            <span className={styles.avatarRing}>
-              <Image
-                src={avatar.src}
-                alt={name}
-                fill
-                sizes="150px"
-                className={styles.avatarPhoto}
-              />
-            </span>
-          )}
+          <span className={styles.avatarRing}>
+            <Image
+              src={avatar.src}
+              alt={name}
+              fill
+              sizes="150px"
+              className={styles.avatarPhoto}
+            />
+          </span>
         </div>
       </div>
     </section>

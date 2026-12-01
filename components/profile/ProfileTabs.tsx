@@ -2,15 +2,7 @@
 
 import { useId, useState } from "react";
 import type { CoachPackage } from "@/lib/profile";
-import {
-  Basketball,
-  Calendar,
-  ChevronRight,
-  Clock,
-  PinOutline,
-  ShieldCheck,
-  Users,
-} from "./icons";
+import Icon from "@/components/ui/Icon";
 import styles from "./Profile.module.css";
 
 const tabs = ["Packages", "About", "Reels", "Reviews"] as const;
@@ -21,7 +13,7 @@ function PackageCard({ item }: { item: CoachPackage }) {
     <article className={styles.package}>
       <div className={styles.packageHead}>
         <span className={styles.packageTile}>
-          <Basketball />
+          <Icon src="/icons/streamline-plump_ball.svg" width={29} />
         </span>
 
         <div className={styles.packageText}>
@@ -39,28 +31,28 @@ function PackageCard({ item }: { item: CoachPackage }) {
 
       <ul className={styles.packageFacts}>
         <li>
-          <Clock />
+          <Icon src="/icons/bx_time-five-1.svg" width={24} />
           {item.duration}
         </li>
         <li>
-          <Users />
+          <Icon src="/icons/bx_time-five.svg" width={24} />
           {item.group}
         </li>
         <li>
-          <PinOutline />
+          <Icon src="/icons/boxicons_location.svg" width={24} />
           {item.mode}
         </li>
       </ul>
 
       <div className={styles.packageFoot}>
         <span className={styles.nextPill}>
-          <Calendar />
+          <Icon src="/icons/boxicons_calendar-alt.svg" width={24} />
           Next: {item.next}
         </span>
 
         <button type="button" className={styles.bookButton}>
           Book session
-          <ChevronRight />
+          <Icon src="/icons/dashicons_arrow-right-alt2.svg" width={8} height={14} />
         </button>
       </div>
     </article>
@@ -130,7 +122,7 @@ export default function ProfileTabs({
             <>
               <div className={styles.availableRow}>
                 <span className={styles.availableChip}>
-                  <ShieldCheck />
+                  <Icon src="/icons/boxicons_check-shield.svg" width={24} />
                   {packages.length} available
                 </span>
                 <span className={styles.availableHint}>
