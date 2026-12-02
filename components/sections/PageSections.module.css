@@ -511,7 +511,7 @@
   position: relative;
 }
 
-/* full-bleed separators between questions */
+/* Full-bleed separators between questions */
 .faqItem.faqItem {
   border-bottom: none;
 }
@@ -815,21 +815,38 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 100px;
   background: var(--color-white-100);
   color: var(--color-secondary-200);
-  transition: transform 180ms ease;
-}
-
-.socialLink:hover {
-  transform: translateY(-2px);
+  transition:
+    background-color 400ms ease-out,
+    transform 400ms ease-out;
 }
 
 .socialLink img {
   display: block;
   width: 20px;
   height: 20px;
+  transition: filter 400ms ease-out;
 }
+
+.socialLink:hover {
+  background: var(--color-secondary-200);
+}
+
+.socialLink:hover img {
+  filter: brightness(0) invert(1);
+}
+
+.socialLink:focus-visible {
+  outline: 2px solid var(--color-secondary-200);
+  outline-offset: 3px;
+}
+
+.socialLink:focus-visible img {
+  filter: brightness(0) invert(1);
+}
+
 
 .footerLogo {
   display: block;
@@ -915,10 +932,30 @@
     justify-self: center;
   }
 
-  .footerTop {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 40px;
-  }
+ /* Tablet footer layout */
+.footerTop {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+  row-gap: 40px;
+}
+
+/* Newsletter takes the full first row */
+.footerTop > div:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Remove desktop spacer */
+.footerTop > span {
+  display: none;
+}
+
+/* Keep social icons vertically stacked */
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
 
   .stepCard {
     padding: 24px;
