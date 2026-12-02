@@ -1,11 +1,3 @@
-
-/* =====================================================
-   COACHNIVO — COACH LISTING
-   Figma Desktop: 1440px
-   Container: 1312px
-   Cards: 322px × 400px
-===================================================== */
-
 /* Main listing section */
 .coachListing {
   position: relative;
@@ -22,10 +14,6 @@
   margin: 0 auto;
   box-sizing: border-box;
 }
-
-/* =====================================================
-   CATEGORY SECTION
-===================================================== */
 
 .coachCategory {
   display: block;
@@ -55,10 +43,6 @@
   font-weight: 700;
   line-height: 44px;
 }
-
-/* =====================================================
-   CATEGORY NAVIGATION
-===================================================== */
 
 .categoryNavigation {
   display: flex;
@@ -101,10 +85,6 @@
   flex-shrink: 0;
 }
 
-/* =====================================================
-   COACH CARDS
-===================================================== */
-
 .coachCards {
   display: grid;
   grid-auto-flow: column;
@@ -128,10 +108,6 @@
   display: none;
 }
 
-/* =====================================================
-   INDIVIDUAL COACH CARD
-===================================================== */
-
 .coachCard {
   /* Critical: Next.js Image with fill needs a positioned parent */
   position: relative !important;
@@ -146,17 +122,13 @@
 
   overflow: hidden;
   border: none;
-  border-radius: 12px;
+  border-radius: 16px;
 
   background: var(--color-primary-200);
 
   scroll-snap-align: start;
   box-sizing: border-box;
 }
-
-/* =====================================================
-   COACH IMAGE
-===================================================== */
 
 .coachImage {
   /* Next.js Image fill positioning */
@@ -375,9 +347,9 @@
   }
 }
 
-/* =====================================================
+/* ===================
    MOBILE
-===================================================== */
+ =================== */
 
 @media (max-width: 768px) {
   .coachListing {
@@ -501,4 +473,43 @@
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+}
+/* Default image animation */
+.coachImage,
+.coachImageFramed {
+  transform: scale(1.125);
+  transform-origin: center center;
+  transition: transform 400ms ease-out;
+  will-change: transform;
+}
+
+/* Desktop hover animation */
+@media (hover: hover) and (pointer: fine) {
+  .coachCard:hover .coachImage,
+  .coachCard:hover .coachImageFramed {
+    transform: scale(1);
+  }
+
+  .coachCard:focus-within .coachImage,
+  .coachCard:focus-within .coachImageFramed {
+    transform: scale(1);
+  }
+}
+
+/* Mobile and tablet touch animation */
+@media (hover: none) and (pointer: coarse) {
+  .coachCard:active .coachImage,
+  .coachCard:active .coachImageFramed {
+    transform: scale(1);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .coachImage,
+  .coachImageFramed {
+    transition: none;
+    transform: none;
+    will-change: auto;
+  }
 }

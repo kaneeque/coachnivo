@@ -178,7 +178,8 @@ img {
 
 .navbar-logo img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 50px;
   object-fit: contain;
   object-position: left center;
 }
@@ -257,8 +258,8 @@ img {
   opacity: 0.85;
 }
 
-/* Mobile menu toggle */
 
+/* Mobile menu toggle */
 .mobile-menu-toggle {
   display: none;
   width: 40px;
@@ -268,19 +269,38 @@ img {
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
-}
 
-.mobile-menu-toggle span:nth-child(3) {
-  display: none;
+  /* Stack the three lines */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 .mobile-menu-toggle span {
   display: block;
-  width: 100%;
+  width: 24px;
   height: 2px;
-  margin: 4px 0;
+  margin: 0;
   background: var(--color-white-100);
   border-radius: 2px;
+
+  transition:
+    transform 300ms ease,
+    opacity 200ms ease;
+}
+
+/* Open menu: transform hamburger into X */
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* Mobile navigation */
@@ -329,7 +349,7 @@ img {
   }
 
   .mobile-menu-toggle {
-    display: block;
+    display: flex;
     flex-shrink: 0;
   }
 
