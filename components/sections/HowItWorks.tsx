@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/ScrollLink";
 import { useEffect, useRef } from "react";
 import styles from "./PageSections.module.css";
 
@@ -38,7 +38,6 @@ export default function HowItWorks() {
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
 
-  // Scroll-driven reveal: each step card slides up over the pinned heading.
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -65,7 +64,6 @@ export default function HowItWorks() {
 
       const viewport = window.innerHeight;
       const rect = track.getBoundingClientRect();
-      // Starts as the track enters the lower part of the screen, ends when pinned scroll is spent.
       const lead = viewport * 0.6;
       const progress = clamp((lead - rect.top) / (rect.height - viewport + lead));
 
@@ -99,19 +97,27 @@ export default function HowItWorks() {
 
   return (
     <section className={styles.how} id="how-it-works" aria-labelledby="how-title">
-      {/* Pinned heading and call to action */}
       <div className={styles.howLayer}>
         <div className={`${styles.howIntro} ${styles.onDark}`}>
           <p className={styles.eyebrow}>How it works</p>
           <h2 className={styles.title} id="how-title">
-            Sports Coaching, Made Simple.&nbsp;
-            <br />
-            Your Next Level Starts Here.
+            <span className={styles.desktopOnly}>
+              Sports Coaching, Made Simple.&nbsp;
+              <br />
+              Your Next Level Starts Here.
+            </span>
+            <span className={styles.mobileOnly}>Sports Coaching, Made Simple.</span>
           </h2>
           <p className={styles.lead}>
-            CoachNivo takes the hassle out of finding and booking a coach.
-            Discover coaches that match your goals, book your session and get
-            one step closer to reaching your next level.
+            <span className={styles.desktopOnly}>
+              CoachNivo takes the hassle out of finding and booking a coach.
+              Discover coaches that match your goals, book your session and get
+              one step closer to reaching your next level.
+            </span>
+            <span className={styles.mobileOnly}>
+              To move from search to session, start by confirming your profile
+              to build trust with potential clients.
+            </span>
           </p>
         </div>
 
@@ -122,7 +128,6 @@ export default function HowItWorks() {
         </div>
       </div>
 
-      {/* Step cards slide over the heading as the page scrolls */}
       <div className={styles.howTrack} ref={trackRef}>
         <div className={styles.howStage}>
           <ol className={styles.howCards}>
@@ -151,7 +156,11 @@ export default function HowItWorks() {
         </div>
       </div>
 
-      <div className={styles.howTail} aria-hidden="true" />
+      <div className={styles.howTail}>
+        <Link href="#coach-listing" className={`${styles.button} ${styles.howTailCta}`}>
+          Book A Coach Now
+        </Link>
+      </div>
     </section>
   );
 }

@@ -27,7 +27,6 @@ export interface CoachProfileData {
   sidebarRating: string;
   sidebarReviews: number;
   startingFrom: number;
-  /** avatar image, same photo as the coach card */
   avatar: { src: string };
   packages: CoachPackage[];
 }
@@ -40,10 +39,6 @@ const sportTags: Record<string, string[]> = {
 
 const categoryTitle = (id: string) => getCategory(id)?.title ?? id;
 
-/**
- * Builds the profile view-model. Values for Isla Ferguson (tennis) are the ones shown in
- * the Figma "Coach Profile-desktop" frame; every other coach reuses the same layout.
- */
 export function buildProfile(coach: Coach): CoachProfileData {
   const isFigmaCoach = coach.slug === "tennis-isla-ferguson";
   const firstName = isFigmaCoach ? "Leo" : coach.name.split(" ")[0];

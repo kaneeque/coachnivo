@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/ScrollLink";
 import { useState } from "react";
 
 const navigationLinks = [
@@ -15,7 +15,6 @@ const navigationLinks = [
 export default function Navbar({
   variant = "solid",
 }: {
-  /** "overlay" floats transparently above a hero image (coach profile) */
   variant?: "solid" | "overlay";
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -28,7 +27,6 @@ export default function Navbar({
     >
       <nav className="navbar container" aria-label="Main navigation">
 
-        {/* Brand logo */}
         <Link
           href="/"
           className="navbar-logo"
@@ -48,7 +46,6 @@ export default function Navbar({
           />
         </Link>
 
-        {/* Desktop navigation */}
         <div className="navbar-links">
           {navigationLinks.map((link) => (
             <Link key={link.label} href={link.href}>
@@ -57,7 +54,6 @@ export default function Navbar({
           ))}
         </div>
 
-        {/* Authentication actions */}
         <div className="navbar-actions">
           <Link href="#login" className="nav-login">
             Login
@@ -68,7 +64,6 @@ export default function Navbar({
           </Link>
         </div>
 
-        {/* Accessible mobile menu toggle */}
         <button
           type="button"
           className="mobile-menu-toggle"
@@ -82,7 +77,6 @@ export default function Navbar({
           <span />
         </button>
 
-        {/* Mobile navigation */}
         <div
           className={`mobile-navigation ${
             isMenuOpen ? "is-open" : ""

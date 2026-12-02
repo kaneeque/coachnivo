@@ -171,7 +171,6 @@ function SportIcon({ type }: { type: string }) {
   }
 }
 
-// Custom searchable sport dropdown
 function SportDropdown({
   selectedSport,
   onSelect,
@@ -194,7 +193,6 @@ function SportDropdown({
     [searchTerm]
   );
 
-  // Close dropdown when clicking outside.
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
       if (
@@ -213,7 +211,6 @@ function SportDropdown({
     };
   }, []);
 
-  // Close dropdown with Escape.
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") {
       setIsOpen(false);
@@ -359,7 +356,6 @@ export function HeroSectionView({ sport = "", location: initialLocation = "" }: 
     <section className="hero-section" aria-labelledby="hero-title">
       <div className="hero-container container">
 
-        {/* Hero heading */}
         <div className="hero-heading">
           <p className="hero-eyebrow">COACH DIRECTORY</p>
 
@@ -370,7 +366,6 @@ export function HeroSectionView({ sport = "", location: initialLocation = "" }: 
           </p>
         </div>
 
-        {/* Coach search form */}
         <form
           className="coach-search"
           role="search"
@@ -430,7 +425,6 @@ export function HeroSectionView({ sport = "", location: initialLocation = "" }: 
           </button>
         </form>
 
-        {/* Popular sports filters */}
         <div className="sports-filters" aria-label="Popular sports">
           {sports.map((sport) => (
             <button

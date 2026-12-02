@@ -6,13 +6,10 @@ import { useRef } from "react";
 import Icon from "@/components/ui/Icon";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Coach } from "@/lib/coaches";
+import ScrollDots from "@/components/ui/ScrollDots";
 import { findCategories } from "@/lib/search";
 import { CoachCardDetails } from "./CoachCardParts";
 import styles from "./CoachListing.module.css";
-
-/* =========================================
-   ICONS
-========================================= */
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return direction === "left" ? (
@@ -22,14 +19,10 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   );
 }
 
-/* =========================================
-   COACH CARD
-========================================= */
-
 function CoachCard({ coach, priority }: { coach: Coach; priority: boolean }) {
   return (
     <article className={styles.coachCard}>
-      {/* Whole card opens the coach profile */}
+
       <Link
         href={`/coaches/${coach.slug}`}
         className={styles.coachLink}
@@ -46,7 +39,7 @@ function CoachCard({ coach, priority }: { coach: Coach; priority: boolean }) {
           className={styles.coachImage}
         />
       ) : (
-        // Figma frames the square source photo at 450px wide, offset (-64, -24) inside the card.
+
         <Image
           src={coach.image}
           alt={`${coach.name}, ${coach.sport} coach`}
@@ -72,10 +65,6 @@ function CoachCard({ coach, priority }: { coach: Coach; priority: boolean }) {
   );
 }
 
-/* =========================================
-   COACH LISTING
-========================================= */
-
 export default function CoachListing() {
   const params = useSearchParams();
 
@@ -89,7 +78,6 @@ export function CoachListingView({ sport = "", location = "" }: { sport?: string
   const categories = findCategories(sport, location);
   const categoryRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
-  // Scroll one coach card at a time.
   const scrollCategory = (categoryId: string, direction: -1 | 1) => {
     const container = categoryRefs.current[categoryId];
     const firstCard = container?.firstElementChild as HTMLElement | null;
@@ -159,6 +147,7 @@ export function CoachListingView({ sport = "", location = "" }: { sport?: string
 
             <div
               className={styles.coachCards}
+              id={`cards-${category.id}`}
               ref={(element) => {
                 categoryRefs.current[category.id] = element;
               }}
@@ -171,6 +160,10 @@ export function CoachListingView({ sport = "", location = "" }: { sport?: string
                   priority={categoryIndex === 0}
                 />
               ))}
+            </div>
+
+            <div className={styles.cardDots}>
+              <ScrollDots target={`cards-${category.id}`} count={3} gap={19} />
             </div>
           </section>
         ))}

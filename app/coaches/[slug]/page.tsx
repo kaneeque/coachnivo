@@ -6,10 +6,6 @@ import { buildProfile } from "@/lib/profile";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-/**
- * Every coach is prerendered through generateStaticParams. A blocking route (instead of a
- * Suspense shell) lets an unknown slug return a real 404 status.
- */
 export const instant = false;
 
 export function generateStaticParams() {

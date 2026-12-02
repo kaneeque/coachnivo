@@ -1,5 +1,6 @@
-import Link from "next/link";
+import Link from "@/components/ui/ScrollLink";
 import Icon from "@/components/ui/Icon";
+import ScrollDots from "@/components/ui/ScrollDots";
 import styles from "./PageSections.module.css";
 
 const items = [
@@ -36,7 +37,7 @@ export default function Verification() {
           </p>
         </header>
 
-        <div className={styles.verifyGrid}>
+        <div className={styles.verifyGrid} id="verify-cards">
           {items.map((item) => (
             <article className={styles.verifyCard} key={item.title}>
               {item.icon}
@@ -48,6 +49,8 @@ export default function Verification() {
             </article>
           ))}
         </div>
+
+        <ScrollDots target="verify-cards" count={3} gap={23} />
 
         <div className={styles.centerAction}>
           <Link href="#coach-listing" className={styles.button}>

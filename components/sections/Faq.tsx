@@ -1,7 +1,6 @@
 import Accordion from "./Accordion";
 import styles from "./PageSections.module.css";
 
-// Only the first answer is written out in the Figma file; the rest are placeholders.
 const questions = [
   {
     title: "What industries do you work with?",

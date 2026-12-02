@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/ScrollLink";
 import { CoachCardDetails } from "@/components/sections/CoachCardParts";
 import cardStyles from "@/components/sections/CoachListing.module.css";
 import sectionStyles from "@/components/sections/PageSections.module.css";
@@ -20,10 +20,16 @@ export default function FeaturedCoaches() {
       <header className={sectionStyles.header}>
         <p className={sectionStyles.eyebrow}>Featured coaches</p>
         <h2 className={sectionStyles.title} id="featured-title">
-          Not quite the right fit?
+          <span className={sectionStyles.desktopOnly}>Not quite the right fit?</span>
+          <span className={sectionStyles.mobileOnly}>Top performing coaches</span>
         </h2>
         <p className={sectionStyles.lead}>
-          See other coaches that matches the one you’re looking for.
+          <span className={sectionStyles.desktopOnly}>
+            See other coaches that matches the one you’re looking for.
+          </span>
+          <span className={sectionStyles.mobileOnly}>
+            Connecting athletes with private sports coaches, Australia-wide!
+          </span>
         </p>
       </header>
 

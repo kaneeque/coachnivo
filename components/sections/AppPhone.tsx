@@ -17,7 +17,6 @@ export default function AppPhone() {
     return () => query.removeEventListener("change", sync);
   }, []);
 
-  // Only run the loop while the phone is on screen.
   useEffect(() => {
     const element = rootRef.current;
     if (!element) return;

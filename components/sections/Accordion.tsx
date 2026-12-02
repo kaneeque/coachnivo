@@ -19,7 +19,6 @@ function PlusMinusIcon({ open }: { open: boolean }) {
   );
 }
 
-/** Single-open accordion shared by "How to choose" and the FAQ. */
 export default function Accordion({
   items,
   className,

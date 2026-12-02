@@ -1,16 +1,7 @@
-/* =====================================================
-   COACHNIVO — LOWER PAGE SECTIONS
-   How it works · Verification · Choose a coach ·
-   Session setups · FAQ · App download
-   Figma desktop: 1440px, container 1312px
-===================================================== */
-
 .container {
   width: min(1312px, calc(100% - 128px));
   margin-inline: auto;
 }
-
-/* ---------- shared section header ---------- */
 
 .header {
   display: flex;
@@ -57,8 +48,6 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* ---------- buttons ---------- */
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -97,16 +86,11 @@
   outline-color: var(--color-white-100);
 }
 
-/* =====================================================
-   HOW IT WORKS (scroll-driven)
-===================================================== */
-
 .how {
   position: relative;
   background: var(--color-primary-200);
 }
 
-/* Heading + CTA stay pinned underneath the sliding cards */
 .howLayer {
   position: sticky;
   top: 0;
@@ -122,7 +106,6 @@
 .howIntro {
   max-width: 680px;
   text-align: center;
-  /* Figma's heading block sits ~13px above the viewport centre */
   transform: translateY(-13px);
 }
 
@@ -227,10 +210,6 @@
   min-height: 640px;
 }
 
-/* =====================================================
-   VERIFICATION
-===================================================== */
-
 .verification {
   padding: 96px 0;
   background: #fef6f4;
@@ -265,7 +244,7 @@
   display: block;
   width: 56px;
   height: 56px;
-  margin: 0 0 -8px; /* Figma icon frame is 56px tall; the text below keeps its original position */
+  margin: 0 0 -8px; 
 }
 
 .cardTitle {
@@ -291,10 +270,6 @@
   justify-content: center;
   margin-top: 40px;
 }
-
-/* =====================================================
-   CHOOSE THE RIGHT COACH
-===================================================== */
 
 .choose {
   padding: 96px 0 71px;
@@ -417,10 +392,6 @@
   object-fit: cover;
 }
 
-/* =====================================================
-   SESSION SETUPS
-===================================================== */
-
 .sessions {
   padding: 96px 0;
   background: var(--color-primary-200);
@@ -455,7 +426,6 @@
   flex: 1;
 }
 
-/* Figma's first card body sits 2px lower than the others */
 .sessionCard .cardTitle {
   margin-bottom: 15px;
 }
@@ -480,17 +450,12 @@
   object-fit: cover;
 }
 
-/* =====================================================
-   FAQ
-===================================================== */
-
 .faq {
   padding: 96px 0 71px;
   background: var(--color-white-100);
   overflow-x: clip;
 }
 
-/* Tinted variant used on the coach profile */
 .faqPink {
   padding-bottom: 72px;
   background: #fef6f4;
@@ -511,7 +476,6 @@
   position: relative;
 }
 
-/* Full-bleed separators between questions */
 .faqItem.faqItem {
   border-bottom: none;
 }
@@ -540,10 +504,6 @@
   padding-bottom: 24px;
 }
 
-/* =====================================================
-   APP DOWNLOAD
-===================================================== */
-
 .app {
   padding: 83px 0 0;
   background: var(--color-footer-background);
@@ -560,7 +520,7 @@
 
 .appCopy,
 .appCard {
-  margin-top: -46px; /* centred against the phone, Figma sits ~23px above its midline */
+  margin-top: -46px; 
 }
 
 .appCopy .title {
@@ -578,13 +538,10 @@
   width: 100%;
   max-width: 350px;
   aspect-ratio: 350 / 730;
-  /* Figma's phone frame sits 5px left of the page centre */
   transform: translateX(-5px);
-  /* the captured drop-shadow is darker than the section; lighten keeps only the phone */
   mix-blend-mode: lighten;
 }
 
-/* The captured phone is drawn 1.11x larger than the 350x730 slot in Figma (329x678 body). */
 .appVideo {
   position: absolute;
   top: -5.97%;
@@ -655,12 +612,8 @@
   flex: none;
 }
 
-/* =====================================================
-   FOOTER
-===================================================== */
-
 .footer {
-  margin-top: -1px; /* hides a sub-pixel seam above the footer */
+  margin-top: -1px; 
   padding: 102px 0 0;
   background: var(--color-footer-background);
   color: var(--color-white-100);
@@ -847,7 +800,6 @@
   filter: brightness(0) invert(1);
 }
 
-
 .footerLogo {
   display: block;
   width: 100%;
@@ -886,10 +838,6 @@
   color: var(--color-white-100);
 }
 
-/* =====================================================
-   TABLET
-===================================================== */
-
 @media (max-width: 1100px) {
   .container {
     width: calc(100% - 64px);
@@ -916,6 +864,10 @@
     gap: 48px;
   }
 
+  .chooseImage {
+    aspect-ratio: 312 / 250;
+  }
+
   .appGrid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 40px;
@@ -932,23 +884,19 @@
     justify-self: center;
   }
 
- /* Tablet footer layout */
 .footerTop {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
   row-gap: 40px;
 }
 
-/* Newsletter takes the full first row */
 .footerTop > div:first-child {
   grid-column: 1 / -1;
 }
 
-/* Remove desktop spacer */
 .footerTop > span {
   display: none;
 }
 
-/* Keep social icons vertically stacked */
 .social {
   display: flex;
   flex-direction: column;
@@ -972,10 +920,6 @@
     line-height: 32px;
   }
 }
-
-/* =====================================================
-   MOBILE
-===================================================== */
 
 @media (max-width: 768px) {
   .container {
@@ -1018,18 +962,19 @@
 
   .appCard {
     width: 100%;
-    padding: 20px;
+    padding: 24px;
   }
 
   .qrRow {
     gap: 16px;
-    padding-bottom: 24px;
+    padding-bottom: 16px;
   }
 
   .qrImage {
     flex: 0 0 84px;
     width: 84px;
     height: 84px;
+    margin-top: 6px;
     padding: 8px;
   }
 
@@ -1038,7 +983,7 @@
   }
 
   .storeNote {
-    margin: 24px 0 16px;
+    margin: 16px 0 16px;
   }
 
   .storeButtons {
@@ -1121,7 +1066,6 @@
     gap: 12px;
   }
 
-  /* Small screens: no pinned animation, steps simply stack */
   .howLayer {
     position: static;
     height: auto;
@@ -1164,15 +1108,276 @@
   }
 }
 
-/* =====================================================
-   REDUCED MOTION
-===================================================== */
-
 @media (prefers-reduced-motion: reduce) {
   .accordionPanel,
   .toggle,
   .button,
   .socialLink {
     transition: none;
+  }
+}
+
+.mobileOnly {
+  display: none;
+}
+
+.howTailCta {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline;
+  }
+
+  .container {
+    width: calc(100% - 48px);
+  }
+
+  .title {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: 0;
+  }
+
+  .howLayer {
+    min-height: 0;
+    padding: 64px 24px;
+    gap: 32px;
+  }
+
+  .howIntro {
+    max-width: none;
+    transform: none;
+  }
+
+  .howTail {
+    display: none;
+  }
+
+  .stepCard {
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 24px;
+    padding: 40px 24px;
+  }
+
+  .stepLabel {
+    margin-top: 4px;
+  }
+
+  .stepHeading {
+    margin-bottom: 12px;
+    text-wrap: balance;
+  }
+
+  .howIntro .title {
+    text-wrap: balance;
+  }
+
+  .stepNumber {
+    font-size: 64px;
+    line-height: 64px;
+  }
+
+  .stepLabel {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .stepHeading {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: 0;
+  }
+
+  .verification,
+  .sessions {
+    padding: 64px 0;
+  }
+
+  .verifyGrid,
+  .sessionGrid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 8px;
+    margin: 40px -24px 0 0;
+    padding-right: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .verifyGrid::-webkit-scrollbar,
+  .sessionGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .verifyCard,
+  .sessionCard {
+    scroll-snap-align: start;
+  }
+
+  .verifyGrid {
+    grid-auto-rows: minmax(340px, auto);
+  }
+
+  .verifyCard {
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 46px;
+    padding: 24px 24px 20px;
+  }
+
+  .sessionCard {
+    padding: 24px 24px 8px;
+  }
+
+  .sessionCard .cardTitle,
+  .sessionCard:first-child .cardTitle {
+    margin-bottom: 14px;
+    font-size: 23.5px;
+    line-height: 32px;
+  }
+
+  .sessionCard .cardBody {
+    flex: none;
+    min-height: 120px;
+  }
+
+  .sessionImage,
+  .sessionCard:first-child .sessionImage {
+    height: 250px;
+    margin: 24px -16px 0;
+  }
+
+  .centerAction {
+    margin-top: 41px;
+  }
+
+  .button {
+    border-radius: 12px;
+  }
+
+  .accordion {
+    margin-top: 16px;
+  }
+
+  .accordionTrigger,
+  .faqItem .accordionTrigger {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .accordionItem.isOpen .accordionTrigger,
+  .faqItem.isOpen .accordionTrigger {
+    padding-bottom: 8px;
+  }
+
+  .toggle {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .chooseGrid {
+    gap: 16px;
+  }
+
+  .faq {
+    padding: 64px 0 49px;
+  }
+
+  .faq .title {
+    max-width: 280px;
+  }
+
+  .faq .lead {
+    max-width: 300px;
+  }
+
+  .faqList {
+    width: calc(100% - 48px);
+    margin-top: 24px;
+  }
+
+  .faqItem .accordionTrigger {
+    gap: 40px;
+    padding: 16px 0;
+  }
+
+  .faqItem .accordionPanelInner p {
+    padding-bottom: 16px;
+  }
+
+  .chooseImage {
+    aspect-ratio: 312 / 250;
+  }
+
+  .app {
+    padding: 64px 0 0;
+  }
+
+  .appProfile {
+    padding-top: 102px;
+  }
+
+  .appGrid {
+    row-gap: 17px;
+  }
+
+  .appCopy .title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  .footer {
+    padding-top: 131px;
+  }
+
+  .newsletterTitle {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .footerTop > div:first-child {
+    margin-bottom: 48px;
+  }
+
+  .footerToggle {
+    padding: 17px 0;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .social {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .footerLogo {
+    margin-top: 69px;
+  }
+
+  .footerBottom {
+    gap: 20px;
+    margin-top: 4px;
+  }
+
+  .appPhone {
+    width: 87%;
+    transform: none;
   }
 }

@@ -1,0 +1,34 @@
+.dots {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: var(--dots-gap, 0);
+  }
+
+  .dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fbd5c7;
+    cursor: pointer;
+  }
+
+  .dots button.active {
+    background: var(--color-secondary-200);
+  }
+
+  .dark button {
+    background: #3a4756;
+  }
+
+  .dark button.active {
+    background: var(--color-secondary-200);
+  }
+}
