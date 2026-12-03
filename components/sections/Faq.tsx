@@ -1,5 +1,5 @@
 import Accordion from "./Accordion";
-import styles from "./PageSections.module.css";
+import { eyebrow, header, lead, title } from "./parts";
 
 const questions = [
   {
@@ -25,18 +25,22 @@ const questions = [
 ];
 
 export default function Faq({ tone = "white" }: { tone?: "white" | "pink" }) {
+  const pink = tone === "pink";
+
   return (
     <section
-      className={`${styles.faq} ${tone === "pink" ? styles.faqPink : ""}`}
+      className={`overflow-x-clip pt-24 tablet:pt-16 tablet:pb-12 phone:pb-[49px] ${
+        pink ? "bg-blush pb-[72px]" : "bg-white-100 pb-[71px]"
+      }`}
       id="faqs"
       aria-labelledby="faq-title"
     >
-      <header className={styles.header}>
-        <p className={styles.eyebrow}>Frequently asked questions</p>
-        <h2 className={styles.title} id="faq-title">
+      <header className={header}>
+        <p className={eyebrow}>Frequently asked questions</p>
+        <h2 className={`${title} phone:max-w-[280px]`} id="faq-title">
           Got questions? We’ve got answers
         </h2>
-        <p className={styles.lead}>
+        <p className={`${lead} phone:max-w-[300px]`}>
           Everything you need to know before finding your coach, booking a
           session, and getting started.
         </p>
@@ -44,8 +48,8 @@ export default function Faq({ tone = "white" }: { tone?: "white" | "pink" }) {
 
       <Accordion
         items={questions}
-        className={styles.faqList}
-        itemClassName={styles.faqItem}
+        variant={pink ? "faqPink" : "faq"}
+        className="mx-auto mt-[38px] w-[min(990px,calc(100%-128px))] tablet:w-[calc(100%-32px)] phone:mt-6 phone:w-[calc(100%-48px)]"
       />
     </section>
   );

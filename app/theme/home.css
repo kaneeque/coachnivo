@@ -1,0 +1,33 @@
+
+@theme static {
+  --color-white-20: rgb(255 255 255 / 20%);
+  --color-white-12: rgb(255 255 255 / 12%);
+
+  --animate-sport-dropdown: sport-dropdown-enter 180ms ease-out;
+  @keyframes sport-dropdown-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+@utility site-container {
+  width: min(100% - 48px, var(--container-width));
+  max-width: none;
+  margin-inline: auto;
+
+  @media (max-width: 768px) {
+    width: min(100% - 32px, var(--container-width));
+  }
+}
+
+@utility hero-select-bg {
+  background: var(--color-white-100)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1C2D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 14px center / 20px 20px;
+}

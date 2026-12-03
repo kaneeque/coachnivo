@@ -1,0 +1,23 @@
+@theme static {
+  --background-image-card-fade: linear-gradient(
+    180deg,
+    rgba(10, 28, 45, 0) 30%,
+    rgba(10, 28, 45, 0.55) 65%,
+    rgba(10, 28, 45, 0.93) 85%,
+    rgba(10, 28, 45, 0.97) 100%
+  );
+}
+
+@utility coach-zoom {
+  transform: scale(1.125);
+  transform-origin: center center;
+  transition: transform 400ms ease-out;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+

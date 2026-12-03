@@ -1,0 +1,51 @@
+@theme static {
+  --font-heading: var(--font-outfit), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  --color-primary-200: #0A1C2D;
+  --color-primary-80: #3B4957;
+  --color-primary-hover: #17334C;
+
+  --color-secondary-200: #EC5728;
+  --color-secondary-20: #FDE6D7;
+  --color-secondary-hover: #D9471C;
+
+  --color-footer-background: #00091B;
+
+  --color-white-100: #FFFFFF;
+  --color-white-80: rgb(255 255 255 / 80%);
+  --color-white-60: rgb(255 255 255 / 60%);
+  --color-black-20: #CECECE;
+
+  --color-page-background: var(--color-white-100);
+  --color-hero-background: var(--color-secondary-200);
+  --color-heading: var(--color-primary-200);
+  --color-body-text: var(--color-primary-80);
+  --color-divider: var(--color-black-20);
+  --color-button-default: var(--color-secondary-200);
+
+  --container-width: 1312px;
+  --radius-hero: 32px;
+}
+
+@custom-variant nav (@media (max-width: 1100px));
+@custom-variant laptop (@media (max-width: 1024px));
+@custom-variant tablet (@media (max-width: 768px));
+@custom-variant phone (@media (max-width: 560px));
+@custom-variant narrow (@media (max-width: 380px));
+@custom-variant desktop (@media (min-width: 769px));
+@custom-variant can-hover (@media (hover: hover));
+@custom-variant can-hover-fine (@media (hover: hover) and (pointer: fine));
+@custom-variant touch (@media (hover: none) and (pointer: coarse));
+
+@utility sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

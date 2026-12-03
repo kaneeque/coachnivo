@@ -2,7 +2,28 @@
 
 import Link from "@/components/ui/ScrollLink";
 import { useEffect, useRef } from "react";
-import styles from "./PageSections.module.css";
+import {
+  button,
+  buttonHidden,
+  desktopOnly,
+  eyebrow,
+  leadDark,
+  mobileOnly,
+  titleDark,
+} from "./parts";
+
+const stepTone = [
+  {
+    card: "bg-white-100 [box-shadow:1px_0_0_var(--color-white-100)]",
+    accent: "text-secondary-200",
+    body: "text-primary-80",
+  },
+  {
+    card: "bg-secondary-200 [box-shadow:1px_0_0_var(--color-secondary-200)]",
+    accent: "text-white-100",
+    body: "text-white-100",
+  },
+];
 
 const steps = [
   {
@@ -96,68 +117,85 @@ export default function HowItWorks() {
   }, []);
 
   return (
-    <section className={styles.how} id="how-it-works" aria-labelledby="how-title">
-      <div className={styles.howLayer}>
-        <div className={`${styles.howIntro} ${styles.onDark}`}>
-          <p className={styles.eyebrow}>How it works</p>
-          <h2 className={styles.title} id="how-title">
-            <span className={styles.desktopOnly}>
+    <section className="relative bg-primary-200" id="how-it-works" aria-labelledby="how-title">
+      <div className="sticky top-0 z-0 flex h-screen min-h-[640px] items-center justify-center px-16 tablet:static tablet:h-auto tablet:min-h-0 tablet:flex-col tablet:gap-8 tablet:px-4 tablet:py-16 phone:px-6">
+        <div className="max-w-[680px] text-center [transform:translateY(-13px)] phone:max-w-none phone:[transform:none]">
+          <p className={eyebrow}>How it works</p>
+          <h2 className={`${titleDark} phone:text-balance`} id="how-title">
+            <span className={desktopOnly}>
               Sports Coaching, Made Simple.&nbsp;
               <br />
               Your Next Level Starts Here.
             </span>
-            <span className={styles.mobileOnly}>Sports Coaching, Made Simple.</span>
+            <span className={mobileOnly}>Sports Coaching, Made Simple.</span>
           </h2>
-          <p className={styles.lead}>
-            <span className={styles.desktopOnly}>
+          <p className={leadDark}>
+            <span className={desktopOnly}>
               CoachNivo takes the hassle out of finding and booking a coach.
               Discover coaches that match your goals, book your session and get
               one step closer to reaching your next level.
             </span>
-            <span className={styles.mobileOnly}>
+            <span className={mobileOnly}>
               To move from search to session, start by confirming your profile
               to build trust with potential clients.
             </span>
           </p>
         </div>
 
-        <div className={styles.howCta}>
-          <Link href="#coach-listing" className={styles.button}>
+        <div className="absolute bottom-[99px] left-1/2 [transform:translateX(-50%)] tablet:static tablet:[transform:none]">
+          <Link href="#coach-listing" className={button}>
             Book A Coach Now
           </Link>
         </div>
       </div>
 
-      <div className={styles.howTrack} ref={trackRef}>
-        <div className={styles.howStage}>
-          <ol className={styles.howCards}>
-            {steps.map((step, index) => (
-              <li
-                key={step.number}
-                className={`${styles.stepCard} ${
-                  index % 2 === 0 ? styles.stepLight : styles.stepAccent
-                }`}
-                ref={(element) => {
-                  cardRefs.current[index] = element;
-                }}
-              >
-                <div>
-                  <p className={styles.stepNumber}>{step.number}</p>
-                  <p className={styles.stepLabel}>{step.label}</p>
-                </div>
+      <div
+        className="relative z-1 -mt-[100vh] h-[400vh] tablet:mt-0 tablet:-order-1 tablet:h-auto"
+        ref={trackRef}
+      >
+        <div className="pointer-events-none sticky top-0 h-screen min-h-[640px] overflow-hidden tablet:static tablet:h-auto tablet:min-h-0 tablet:overflow-visible">
+          <ol className="flex h-full w-full tablet:flex-col">
+            {steps.map((step, index) => {
+              const tone = stepTone[index % 2];
 
-                <div>
-                  <h3 className={styles.stepHeading}>{step.heading}</h3>
-                  <p className={styles.stepBody}>{step.body}</p>
-                </div>
-              </li>
-            ))}
+              return (
+                <li
+                  key={step.number}
+                  className={`flex h-full w-1/4 flex-[0_0_25%] flex-col justify-between p-8 will-change-transform nav:p-6 tablet:min-h-[360px] tablet:w-full tablet:basis-auto phone:min-h-0 phone:justify-start phone:gap-6 phone:px-6 phone:py-10 ${tone.card}`}
+                  ref={(element) => {
+                    cardRefs.current[index] = element;
+                  }}
+                >
+                  <div>
+                    <p
+                      className={`font-heading text-[72px] leading-[72px] font-extrabold nav:text-[56px] nav:leading-[56px] phone:text-[64px] phone:leading-[64px] ${tone.accent}`}
+                    >
+                      {step.number}
+                    </p>
+                    <p
+                      className={`mt-2 font-heading text-[32px] leading-10 font-bold tracking-[-0.01em] nav:text-2xl nav:leading-8 phone:mt-1 ${tone.accent}`}
+                    >
+                      {step.label}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3
+                      className={`mb-4 text-[32px] leading-10 font-bold tracking-[-0.01em] nav:text-2xl nav:leading-8 phone:mb-3 phone:text-balance phone:text-[32px] phone:leading-[38px] phone:tracking-[0] ${tone.accent}`}
+                    >
+                      {step.heading}
+                    </h3>
+                    <p className={`text-base ${tone.body}`}>{step.body}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>
 
-      <div className={styles.howTail}>
-        <Link href="#coach-listing" className={`${styles.button} ${styles.howTailCta}`}>
+      <div className="h-screen min-h-[640px] tablet:hidden">
+        <Link href="#coach-listing" className={buttonHidden}>
           Book A Coach Now
         </Link>
       </div>

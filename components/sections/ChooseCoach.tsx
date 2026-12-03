@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Accordion from "./Accordion";
-import styles from "./PageSections.module.css";
+import { container, eyebrow, lead, title } from "./parts";
 
 const items = [
   {
@@ -23,28 +23,34 @@ const items = [
 
 export default function ChooseCoach() {
   return (
-    <section className={styles.choose} aria-labelledby="choose-title">
-      <div className={`${styles.container} ${styles.chooseGrid}`}>
-        <div className={styles.chooseText}>
-          <p className={styles.eyebrow}>Find your perfect fit</p>
-          <h2 className={styles.title} id="choose-title">
+    <section
+      className="bg-white-100 pt-24 pb-[71px] tablet:py-16"
+      aria-labelledby="choose-title"
+    >
+      <div
+        className={`${container} grid grid-cols-[minmax(0,608px)_minmax(0,608px)] [align-items:start] justify-between nav:grid-cols-1 nav:gap-12 phone:gap-4`}
+      >
+        <div>
+          <p className={`${eyebrow} text-left`}>Find your perfect fit</p>
+          <h2 className={`${title} max-w-[460px]`} id="choose-title">
             How to Choose the Right Sports Coach
           </h2>
-          <p className={styles.lead}>
+          <p className={`${lead} max-w-[600px]`}>
             Every athlete has different goals. Find a coach who matches your
             sport, skill level, learning style and ambitions.
           </p>
 
-          <Accordion items={items} className={styles.accordion} />
+          <Accordion items={items} className="mt-[41px] phone:mt-4" />
         </div>
 
-        <div className={styles.chooseImage}>
+        <div className="relative aspect-[608/627] w-full overflow-hidden rounded-2xl nav:aspect-[312/250]">
           <Image
             src="/images/sections/choose-coach-field.png"
             alt="A coach guiding a young player through a cone drill on a football pitch"
             fill
             unoptimized
             sizes="(max-width: 1100px) 100vw, 608px"
+            className="object-cover"
           />
         </div>
       </div>

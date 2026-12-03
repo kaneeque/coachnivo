@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import styles from "./ScrollDots.module.css";
 
 type ScrollDotsProps = {
   target: string;
@@ -42,14 +41,20 @@ export default function ScrollDots({ target, count, tone = "light", gap = 0 }: S
 
   return (
     <div
-      className={`${styles.dots} ${tone === "dark" ? styles.dark : ""}`}
+      className="hidden phone:mt-(--dots-gap) phone:flex phone:justify-center phone:gap-2"
       style={{ "--dots-gap": `${gap}px` } as React.CSSProperties}
     >
       {Array.from({ length: count }, (_, index) => (
         <button
           key={index}
           type="button"
-          className={index === active ? styles.active : ""}
+          className={`phone:size-2 phone:cursor-pointer phone:rounded-[50%] phone:border-none phone:p-0 ${
+            index === active
+              ? "phone:bg-secondary-200"
+              : tone === "dark"
+                ? "phone:bg-[#3a4756]"
+                : "phone:bg-[#fbd5c7]"
+          }`}
           aria-label={`Show slide ${index + 1}`}
           aria-current={index === active}
           onClick={() => goTo(index)}

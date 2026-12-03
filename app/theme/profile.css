@@ -1,0 +1,28 @@
+@theme static {
+  --color-mist: #f1f5f9;  --color-ash: #8a8f98;}
+
+@utility profile-container {
+  width: min(1312px, calc(100% - 128px));
+  margin-inline: auto;
+
+  @media (max-width: 1100px) {
+    width: calc(100% - 64px);
+  }
+  @media (max-width: 768px) {
+    width: calc(100% - 32px);
+  }
+  @media (max-width: 560px) {
+    width: calc(100% - 48px);
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-secondary-200);
+    outline-offset: 3px;
+  }
+}
+
+@utility icon-saved {
+  filter: brightness(0) saturate(100%) invert(39%) sepia(86%) saturate(2400%) hue-rotate(353deg) brightness(96%);
+}
