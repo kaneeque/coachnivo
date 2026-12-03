@@ -2,27 +2,22 @@
 @import "tailwindcss";
 
 :root {
-  /* CoachNivo typography */
 --font-heading: var(--font-outfit);
 --font-body: var(--font-inter);
-  /* Primary brand colors */
   --color-primary-200: #0A1C2D;
   --color-primary-80: #3B4957;
 
-  /* Secondary brand colors */
   --color-secondary-200: #EC5728;
   --color-secondary-20: #FDE6D7;
   --color-secondary-hover: #D9471C;
   --color-primary-hover: #17334C;
   --color-footer-background: #00091B;
 
-  /* Neutral colors */
   --color-white-100: #FFFFFF;
   --color-white-80: rgb(255 255 255 / 80%);
   --color-white-60: rgb(255 255 255 / 60%);
   --color-black-20: #CECECE;
 
-  /* Semantic colors */
   --color-page-background: var(--color-white-100);
   --color-hero-background: var(--color-secondary-200);
   --color-heading: var(--color-primary-200);
@@ -30,19 +25,13 @@
   --color-divider: var(--color-black-20);
   --color-button-default: var(--color-secondary-200);
 
-  /* Layout */
   --container-width: 1312px;
   --hero-padding: 64px;
   --hero-radius: 32px;
 
-  /* Coach cards */
   --coach-card-width: 322px;
   --coach-card-height: 400px;
 }
-
-/* =========================================
-   Global Reset
-========================================= */
 
 * {
   box-sizing: border-box;
@@ -61,10 +50,6 @@ body {
   color: var(--color-body-text);
 }
 
-/* =========================================
-   Typography Defaults
-========================================= */
-
 h1,
 h2,
 h3,
@@ -78,10 +63,6 @@ h6 {
 p {
   color: var(--color-body-text);
 }
-
-/* =========================================
-   Common Layout
-========================================= */
 
 .container {
   width: min(100% - 48px, var(--container-width));
@@ -103,10 +84,6 @@ img {
   max-width: 100%;
 }
 
-/* =========================================
-   Primary Button
-========================================= */
-
 .button-primary {
   display: inline-flex;
   align-items: center;
@@ -123,10 +100,6 @@ img {
 .button-primary:hover {
   opacity: 0.9;
 }
-
-/* =========================================
-   Responsive Container
-========================================= */
 
 @media (max-width: 768px) {
   .container {
@@ -145,12 +118,6 @@ img {
   }
 }
 
-
-
-/* =========================================
-   CoachNivo Navbar
-========================================= */
-
 .site-header {
   width: 100%;
   background: var(--color-secondary-200);
@@ -165,8 +132,6 @@ img {
   justify-content: space-between;
   gap: 24px;
 }
-
-/* Brand logo */
 
 .navbar-logo {
   width: 232px;
@@ -183,8 +148,6 @@ img {
   object-fit: contain;
   object-position: left center;
 }
-
-/* Desktop navigation */
 
 .navbar-links {
   display: flex;
@@ -206,8 +169,6 @@ img {
 .navbar-links a:hover {
   opacity: 0.75;
 }
-
-/* Authentication buttons */
 
 .navbar-actions {
   display: flex;
@@ -258,8 +219,6 @@ img {
   opacity: 0.85;
 }
 
-
-/* Mobile menu toggle */
 .mobile-menu-toggle {
   display: none;
   width: 40px;
@@ -270,7 +229,6 @@ img {
   background: transparent;
   cursor: pointer;
 
-  /* Stack the three lines */
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -290,7 +248,6 @@ img {
     opacity 200ms ease;
 }
 
-/* Open menu: transform hamburger into X */
 .mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
@@ -302,8 +259,6 @@ img {
 .mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
-
-/* Mobile navigation */
 
 .mobile-navigation {
   display: none;
@@ -395,9 +350,6 @@ img {
   }
 }
 
-
-/* Temporary hero preview - replace when HeroSection is built */
-
 .hero-placeholder {
   min-height: 300px;
   display: flex;
@@ -413,10 +365,6 @@ img {
   font-weight: 700;
 }
 
-/* =========================================
-   CoachNivo Hero Section
-========================================= */
-
 .hero-section {
   width: 100%;
   padding: 64px 0 64px;
@@ -431,8 +379,6 @@ img {
   justify-content: center;
   gap: 16px;
 }
-
-/* Hero heading */
 
 .hero-heading {
   width: 100%;
@@ -475,8 +421,6 @@ img {
   line-height: 24px;
   text-align: center;
 }
-
-/* Coach search bar */
 
 .coach-search {
   width: 100%;
@@ -555,8 +499,6 @@ img {
   display: none;
 }
 
-/* Sports filter pills */
-
 .sports-filters {
   width: 100%;
   display: flex;
@@ -587,8 +529,6 @@ img {
   background: var(--color-white-60);
 }
 
-/* Accessible visually-hidden labels */
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -600,8 +540,6 @@ img {
   white-space: nowrap;
   border: 0;
 }
-
-/* Responsive layout */
 
 @media (max-width: 1024px) {
   .hero-heading h1 {
@@ -685,12 +623,6 @@ img {
   }
 }
 
-
-/* ==========================================
-   HERO TYPOGRAPHY - FIGMA MATCH
-========================================== */
-
-/* Coach Directory */
 .hero-eyebrow {
   font-family: var(--font-outfit), sans-serif;
   font-size: 16px;
@@ -699,7 +631,6 @@ img {
   text-transform: uppercase;
 }
 
-/* Hero description */
 .hero-description {
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
@@ -707,23 +638,12 @@ img {
   line-height: 24px;
 }
 
-
-/* ==========================================
-   SEARCH FILTER - FIGMA MATCH
-========================================== */
-
-/* Sport category icon */
 .search-field .category-icon {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
   color: var(--color-secondary-200);
 }
-
-
-/* ==========================================
-   SPORT FILTER CHIPS - FIGMA MATCH
-========================================== */
 
 .sport-filter {
   min-height: 42px;
@@ -747,11 +667,6 @@ img {
   box-sizing: border-box;
 }
 
-
-/* ==========================================
-   SEARCH BUTTON - FIGMA MATCH
-========================================== */
-
 .coach-search-button {
   min-height: 48px;
   padding: 16px 32px;
@@ -769,12 +684,6 @@ img {
 
   box-sizing: border-box;
 }
-
-
-/* ==========================================
-   SEARCH FILTER - FIGMA ALIGNMENT (UPDATED)
-   Scoped to the CoachNivo hero search only.
-========================================== */
 
 .coach-search {
   width: 100%;
@@ -915,10 +824,6 @@ img {
   display: none;
 }
 
-/* ==========================================
-   SPORT FILTER CHIPS - FIGMA ALIGNMENT
-========================================== */
-
 .sports-filters {
   width: 100%;
   display: flex;
@@ -958,7 +863,6 @@ img {
   background: rgb(255 255 255 / 12%);
 }
 
-/* Tablet and mobile: retain the existing stacked search layout. */
 @media (max-width: 768px) {
   .coach-search {
     grid-template-columns: minmax(0, 1fr) 48px;
@@ -1019,10 +923,6 @@ img {
   }
 }
 
-
-/* FINAL SEARCH BAR FIX — Figma desktop dimensions
-   These rules intentionally come last so earlier hero styles cannot override them.
-*/
 .coach-search {
   display: grid;
   width: 100%;
@@ -1207,7 +1107,6 @@ img {
   display: none;
 }
 
-/* Keep the existing mobile stacked layout intact. */
 @media (max-width: 768px) {
   .coach-search {
     height: auto;
@@ -1257,13 +1156,6 @@ img {
   }
 }
 
-
-/* ==========================================
-   COACHNIVO HERO - FINAL POLISH
-   Description + Custom Sport Dropdown
-========================================== */
-
-/* Keep hero description on one line on desktop */
 .hero-description {
   width: 100%;
   max-width: 700px;
@@ -1271,7 +1163,6 @@ img {
   text-align: center;
 }
 
-/* Custom sport dropdown */
 .coach-search .sport-dropdown {
   position: relative;
   flex: 1 1 0;
@@ -1279,7 +1170,6 @@ img {
   height: 100%;
 }
 
-/* Dropdown trigger */
 .sport-dropdown-trigger {
   width: 100%;
   height: 100%;
@@ -1307,7 +1197,6 @@ img {
   white-space: nowrap;
 }
 
-/* Chevron animation */
 .sport-dropdown-trigger .field-chevron {
   flex-shrink: 0;
   transition: transform 200ms ease;
@@ -1317,7 +1206,6 @@ img {
   transform: rotate(180deg);
 }
 
-/* Dropdown panel */
 .sport-dropdown-menu {
   position: absolute;
   top: calc(100% + 14px);
@@ -1336,7 +1224,6 @@ img {
   transform-origin: top left;
 }
 
-/* Smooth dropdown animation */
 @keyframes sport-dropdown-enter {
   from {
     opacity: 0;
@@ -1349,7 +1236,6 @@ img {
   }
 }
 
-/* Search input inside dropdown */
 .sport-dropdown-search {
   height: 44px;
   display: flex;
@@ -1386,7 +1272,6 @@ img {
   color: #9299a1;
 }
 
-/* Scrollable sports list */
 .sport-dropdown-options {
   display: flex;
   flex-direction: column;
@@ -1396,7 +1281,6 @@ img {
   overscroll-behavior: contain;
 }
 
-/* Individual options */
 .sport-dropdown-option {
   width: 100%;
   min-height: 44px;
@@ -1458,7 +1342,6 @@ img {
   height: 17px;
 }
 
-/* Empty search state */
 .sport-dropdown-empty {
   padding: 18px 10px;
   color: var(--color-primary-80);
@@ -1466,27 +1349,23 @@ img {
   text-align: center;
 }
 
-/* Keyboard accessibility */
 .sport-dropdown-trigger:focus-visible,
 .sport-dropdown-option:focus-visible {
   outline: 2px solid var(--color-secondary-200);
   outline-offset: 3px;
 }
 
-/* Selected popular sport */
 .sports-filters .sport-filter.active {
   background: rgb(255 255 255 / 20%);
   border-color: var(--color-white-100);
 }
 
-/* Tablet */
 @media (max-width: 1024px) {
   .hero-description {
     max-width: 700px;
   }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .hero-description {
     max-width: 100%;
@@ -1505,7 +1384,6 @@ img {
   }
 }
 
-/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   .sport-dropdown-menu {
     animation: none;
@@ -1516,31 +1394,20 @@ img {
   }
 }
 
-/* Figma spacing: Search bar to sports filter pills */
 .hero-container .coach-search {
   margin-bottom: 24px;
 }
 
-/* Keep sports pills aligned with the search bar */
 .hero-container .sports-filters {
   margin-top: 0;
   gap: 8px;
 }
 
-
-/* ==========================================
-   FIGMA PIXEL MATCH — desktop (1:1 measured from
-   "Coach page-desktop", 1440px frame)
-   Keep this block last so it wins over earlier layers.
-========================================== */
-
-/* Tailwind's built-in .container caps max-width at 1280px; Figma uses 1312px. */
 .container {
   max-width: none;
 }
 
 @media (min-width: 769px) {
-  /* Navbar buttons: 16px text, 93px / 108px wide, 10px apart */
   .navbar-actions {
     gap: 10px;
   }
@@ -1561,7 +1428,6 @@ img {
     width: 108px;
   }
 
-  /* Hero text */
   .navbar-logo img {
     transform: translateX(2px);
   }
@@ -1581,17 +1447,14 @@ img {
     left: -1px;
   }
 
-  /* Figma spaces the filter pills 9px apart */
   .hero-container .sports-filters {
     gap: 9px;
   }
 
-  /* Cricket pill is 115px wide in Figma (icon box 1px wider) */
   .sports-filters .sport-filter:nth-child(7) {
     padding-right: 17px;
   }
 
-  /* Search bar: 569 | divider | 559 | 119 button, 16px gaps */
   .coach-search {
     grid-template-columns: minmax(0, 569fr) 1px minmax(0, 559fr) 119px;
     column-gap: 16px;
@@ -1606,7 +1469,6 @@ img {
     padding: 0 0 0 6px;
   }
 
-  /* Figma shows no dropdown chevron in the category field */
   .coach-search .field-chevron {
     display: none;
   }
@@ -1617,7 +1479,6 @@ img {
   }
 }
 
-/* Transparent navbar floating over the coach profile cover image */
 .site-header.site-header-overlay {
   position: absolute;
   top: 0;
@@ -1626,7 +1487,6 @@ img {
   background: transparent;
 }
 
-/* Clear the selected sport */
 .coach-search .sport-dropdown-clear {
   position: absolute;
   top: 50%;
@@ -1655,25 +1515,40 @@ img {
   height: 16px;
 }
 
-
-/* ==========================================
-   HERO - MOBILE (Figma mobile frame)
-   Stacked search card with a full-width Search button;
-   the sport pills become a "Sports" select below the hero.
-========================================== */
-
 .hero-sports-select {
   display: none;
 }
 
 @media (max-width: 768px) {
   .hero-section {
-    padding: 0 0 8px;
+    padding: 18px 0 8px;
+  }
+
+  .hero-section .hero-eyebrow {
+    margin-bottom: -2px;
+  }
+
+  .navbar.container {
+    width: calc(100% - 48px);
+    min-height: 51px;
+  }
+
+  .navbar .navbar-logo {
+    width: 148px;
+    height: 32px;
+  }
+
+  .navbar .navbar-logo img {
+    max-height: none;
+  }
+
+  .mobile-menu-toggle {
+    padding: 10px;
   }
 
   .hero-section .hero-container {
     width: calc(100% - 48px);
-    gap: 20px;
+    gap: 8px;
   }
 
   .hero-section .coach-search .field-chevron {
@@ -1686,8 +1561,8 @@ img {
   }
 
   .hero-section .hero-heading h1 {
-    font-size: clamp(36px, 12vw, 48px);
-    line-height: 1.1;
+    font-size: clamp(32px, 11.8vw, 48px);
+    line-height: 46px;
     letter-spacing: 0;
   }
 
@@ -1766,7 +1641,7 @@ img {
 
   .hero-sports-select select {
     width: 100%;
-    height: 44px;
+    height: 40px;
     padding: 0 44px 0 16px;
     border: 1px solid var(--color-black-20);
     border-radius: 24px;

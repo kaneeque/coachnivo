@@ -1,4 +1,3 @@
-/* Main listing section */
 .coachListing {
   position: relative;
   display: block;
@@ -109,7 +108,6 @@
 }
 
 .coachCard {
-  /* Critical: Next.js Image with fill needs a positioned parent */
   position: relative !important;
 
   display: block;
@@ -131,7 +129,6 @@
 }
 
 .coachImage {
-  /* Next.js Image fill positioning */
   position: absolute !important;
   inset: 0 !important;
 
@@ -147,7 +144,6 @@
   z-index: 0;
 }
 
-/* Stretched link so the entire card is clickable */
 .coachLink {
   position: absolute;
   inset: 0;
@@ -160,7 +156,6 @@
   outline-offset: -6px;
 }
 
-/* Square source photo framed exactly like Figma: 450px wide, offset (-64px, -24px) in a 322×400 card */
 .coachImageFramed {
   position: absolute;
   z-index: 0;
@@ -172,10 +167,6 @@
   height: auto;
   aspect-ratio: 1 / 1;
 }
-
-/* =====================================================
-   DARK IMAGE OVERLAY
-===================================================== */
 
 .cardOverlay {
   position: absolute;
@@ -193,10 +184,6 @@
   pointer-events: none;
 }
 
-/* =====================================================
-   COACH DETAILS
-===================================================== */
-
 .coachDetails {
   position: absolute;
   z-index: 2;
@@ -213,8 +200,6 @@
   min-width: 0;
   color: var(--color-white-100);
 }
-
-/* Coach name + verified badge */
 
 .coachName {
   display: flex;
@@ -244,8 +229,6 @@
   height: 24px;
 }
 
-/* Sport chip */
-
 .coachSport {
   display: inline-flex;
   align-items: center;
@@ -273,8 +256,6 @@
   width: 16px;
   height: 16px;
 }
-
-/* Rating */
 
 .coachRating {
   display: flex;
@@ -305,8 +286,6 @@
   font-weight: 400;
 }
 
-/* Session fee */
-
 .coachFee {
   margin: 0;
 
@@ -321,10 +300,6 @@
   color: var(--color-white-100);
   font-weight: 700;
 }
-
-/* =====================================================
-   TABLET
-===================================================== */
 
 @media (max-width: 1024px) {
   .listingContainer {
@@ -346,10 +321,6 @@
     line-height: 36px;
   }
 }
-
-/* ===================
-   MOBILE
- =================== */
 
 @media (max-width: 768px) {
   .coachListing {
@@ -408,10 +379,6 @@
   }
 }
 
-/* =====================================================
-   SMALL MOBILE
-===================================================== */
-
 @media (max-width: 380px) {
   .listingContainer {
     width: calc(100% - 24px);
@@ -432,10 +399,6 @@
   }
 }
 
-/* =====================================================
-   ACCESSIBILITY
-===================================================== */
-
 @media (prefers-reduced-motion: reduce) {
   .coachCards {
     scroll-behavior: auto;
@@ -445,10 +408,6 @@
     transition: none;
   }
 }
-
-/* =====================================================
-   EMPTY SEARCH RESULT
-===================================================== */
 
 .emptyState {
   padding: 64px 0;
@@ -474,7 +433,7 @@
   font-weight: 600;
   cursor: pointer;
 }
-/* Default image animation */
+
 .coachImage,
 .coachImageFramed {
   transform: scale(1.125);
@@ -483,7 +442,6 @@
   will-change: transform;
 }
 
-/* Desktop hover animation */
 @media (hover: hover) and (pointer: fine) {
   .coachCard:hover .coachImage,
   .coachCard:hover .coachImageFramed {
@@ -496,7 +454,6 @@
   }
 }
 
-/* Mobile and tablet touch animation */
 @media (hover: none) and (pointer: coarse) {
   .coachCard:active .coachImage,
   .coachCard:active .coachImageFramed {
@@ -504,12 +461,58 @@
   }
 }
 
-/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .coachImage,
   .coachImageFramed {
     transition: none;
     transform: none;
     will-change: auto;
+  }
+}
+
+.cardDots {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .coachListing {
+    padding: 48px 0 23px;
+  }
+
+  .listingContainer {
+    width: calc(100% - 48px);
+  }
+
+  .categoryHeader {
+    min-height: 34px;
+    margin-bottom: 21px;
+  }
+
+  .categoryTitle {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .coachCategory {
+    margin-bottom: 0;
+  }
+
+  .coachCards {
+    grid-auto-columns: 100%;
+    grid-template-rows: 350px;
+    gap: 8px;
+    width: calc(100% + 24px);
+    margin-right: -24px;
+    padding-right: 24px;
+  }
+
+  .coachCard {
+    height: 350px;
+    min-height: 350px;
+  }
+
+  .cardDots {
+    display: block;
+    margin: 0 0 41px;
   }
 }

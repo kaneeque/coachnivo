@@ -1,5 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/ScrollLink";
+import ScrollDots from "@/components/ui/ScrollDots";
 import styles from "./PageSections.module.css";
 
 const sessions = [
@@ -45,7 +46,7 @@ export default function SessionSetups() {
           </p>
         </header>
 
-        <div className={styles.sessionGrid}>
+        <div className={styles.sessionGrid} id="session-cards">
           {sessions.map((session) => (
             <article className={styles.sessionCard} key={session.title}>
               <h3 className={styles.cardTitle}>{session.title}</h3>
@@ -63,6 +64,8 @@ export default function SessionSetups() {
             </article>
           ))}
         </div>
+
+        <ScrollDots target="session-cards" count={3} tone="dark" gap={24} />
 
         <div className={styles.centerAction}>
           <Link href="#coach-listing" className={styles.button}>

@@ -2,10 +2,6 @@
 
 import { useRef, type ReactNode } from "react";
 
-/**
- * Horizontal scroller that follows touch swipes and trackpads natively and adds
- * click-and-drag for mouse users, like the Figma "Not quite the right fit?" row.
- */
 export default function DragScroller({
   children,
   className,
@@ -19,7 +15,7 @@ export default function DragScroller({
   const drag = useRef({ active: false, moved: false, startX: 0, startScroll: 0 });
 
   function onPointerDown(event: React.PointerEvent<HTMLUListElement>) {
-    // Touch and pen scroll natively; only the mouse needs manual dragging.
+
     if (event.pointerType !== "mouse" || event.button !== 0) return;
 
     const element = ref.current;
@@ -61,7 +57,6 @@ export default function DragScroller({
     delete element.dataset.dragging;
   }
 
-  // A drag must not count as a click on the card underneath.
   function onClickCapture(event: React.MouseEvent<HTMLUListElement>) {
     if (drag.current.moved) {
       event.preventDefault();

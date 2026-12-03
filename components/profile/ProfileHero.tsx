@@ -28,7 +28,6 @@ export default function ProfileHero({
       setShareNote("Link copied");
       window.setTimeout(() => setShareNote(""), 2000);
     } catch {
-      // The share sheet was dismissed or clipboard access was refused.
     }
   }
 
@@ -40,6 +39,14 @@ export default function ProfileHero({
         alt=""
         fill
         priority
+        unoptimized
+        sizes="100vw"
+      />
+      <Image
+        className={styles.coverMobile}
+        src="/images/profile/cover-mobile.webp"
+        alt=""
+        fill
         unoptimized
         sizes="100vw"
       />

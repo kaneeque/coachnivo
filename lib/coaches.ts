@@ -1,7 +1,4 @@
-/**
- * Coach data shared by the listing carousels and the coach profile pages.
- * Mirrors the Figma "Coach page-desktop" frame. Images live in public/images/coaches/.
- */
+
 
 export type SportIconType =
   | "football"
@@ -13,9 +10,7 @@ export type SportIconType =
   | "rugby";
 
 export interface Coach {
-  /** URL slug, e.g. "tennis-isla-ferguson" */
   slug: string;
-  /** category id the coach is listed under */
   category: string;
   id: number;
   name: string;
@@ -26,25 +21,16 @@ export interface Coach {
   fee: number;
   location: string;
   image: string;
-  /** true when the file is already cropped to the 322×400 card (no extra framing) */
   native?: boolean;
-  /** optional tighter framing: rendered square size and top-left offset in card pixels (322×400) */
   frame?: { size: number; x: number; y: number };
 }
 
 export interface CoachCategory {
   id: string;
   title: string;
-  /** shown in the default listing; other sports appear when searched or filtered */
   featured: boolean;
   coaches: Coach[];
 }
-
-/* =========================================
-   COACH DATA
-   Mirrors the Figma "Coach page-desktop" frame.
-   Images: public/images/coaches/
-========================================= */
 
 const baseCoach = { rating: "4.9", reviews: 132, fee: 70 } as const;
 
@@ -249,7 +235,6 @@ const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-/** Categories with every coach given a slug and its category id. */
 export const categories: CoachCategory[] = rawCategories.map((category) => ({
   ...category,
   coaches: category.coaches.map((coach) => {

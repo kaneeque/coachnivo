@@ -24,7 +24,6 @@ export function StarIcon() {
   return <Icon src="/images/coaches/material-symbols-light_star.svg" width={24} />;
 }
 
-/** Gradient overlay + name, sport, rating and fee shown on every coach card. */
 export function CoachCardDetails({
   coach,
 }: {

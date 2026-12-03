@@ -27,7 +27,6 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
 
         <div className={styles.sheet}>
           <div className={styles.container}>
-            {/* Name, handle, sports and rating */}
             <header className={styles.header}>
               <div className={styles.identity}>
                 <h1 className={styles.name}>{coach.name}</h1>
@@ -68,7 +67,6 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
               </div>
             </header>
 
-            {/* Response, acceptance, repeat clients */}
             <ul className={styles.stats}>
               {stats.map((stat) => (
                 <li key={stat.label}>
@@ -81,7 +79,6 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
               ))}
             </ul>
 
-            {/* Tabs and booking card */}
             <div className={styles.main}>
               <ProfileTabs packages={profile.packages} name={coach.name} />
 
@@ -127,7 +124,7 @@ export default function CoachProfile({ profile }: { profile: CoachProfileData })
 
         <Faq tone="pink" />
         <FeaturedCoaches />
-        <AppDownload />
+        <AppDownload variant="profile" />
       </main>
 
       <Footer />

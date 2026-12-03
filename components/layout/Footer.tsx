@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/ScrollLink";
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
 import styles from "../sections/PageSections.module.css";
@@ -70,7 +70,6 @@ export default function Footer() {
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    // Connect to the newsletter provider when it is available.
     console.log({ newsletterEmail: email.trim() });
     setEmail("");
   }
@@ -79,7 +78,6 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.footerTop}>
-          {/* Newsletter */}
           <div>
             <h2 className={styles.newsletterTitle}>
               Join our newsletter to stay up to date on features and releases.
@@ -115,11 +113,9 @@ export default function Footer() {
 
           <span aria-hidden="true" />
 
-          {/* Link columns */}
           <FooterColumn title="Quick links" links={quickLinks} />
           <FooterColumn title="Get started" links={getStarted} />
 
-          {/* Social links */}
           <ul className={styles.social} aria-label="Social media">
             {socials.map((social) => (
               <li key={social.label}>

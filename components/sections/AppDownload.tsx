@@ -4,19 +4,37 @@ import Icon from "@/components/ui/Icon";
 import AppPhone from "./AppPhone";
 import styles from "./PageSections.module.css";
 
-export default function AppDownload() {
+export default function AppDownload({ variant = "listing" }: { variant?: "listing" | "profile" }) {
   return (
-    <section className={styles.app} aria-labelledby="app-title">
+    <section
+      className={`${styles.app} ${variant === "profile" ? styles.appProfile : ""}`}
+      aria-labelledby="app-title"
+    >
       <div className={`${styles.container} ${styles.appGrid}`}>
         <div className={styles.appCopy}>
           <h2 className={styles.title} id="app-title">
-            Find Your Coach.
-            <br />
-            Anywhere. Anytime.
+            <span className={variant === "profile" ? undefined : styles.desktopOnly}>
+              Find Your Coach.
+              <br />
+              Anywhere. Anytime.
+            </span>
+            {variant !== "profile" && (
+              <span className={styles.mobileOnly}>
+                Find. Connect. Train. Progress. Anytime. Anywhere.
+              </span>
+            )}
           </h2>
           <p className={styles.lead}>
-            Discover coaches, check availability, and book your next session
-            wherever you are. Download our app and get started today.
+            <span className={variant === "profile" ? undefined : styles.desktopOnly}>
+              Discover coaches, check availability, and book your next session
+              wherever you are. Download our app and get started today.
+            </span>
+            {variant !== "profile" && (
+              <span className={styles.mobileOnly}>
+                Your coaching journey, wherever you go. Stay connected to coaches,
+                athletes, sessions and opportunities through CoachNivo.
+              </span>
+            )}
           </p>
         </div>
 
