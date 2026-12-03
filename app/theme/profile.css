@@ -1,5 +1,7 @@
 @theme static {
-  --color-mist: #f1f5f9;  --color-ash: #8a8f98;}
+  --color-mist: #f1f5f9;
+  --color-ash: #8a8f98;
+}
 
 @utility profile-container {
   width: min(1312px, calc(100% - 128px));
